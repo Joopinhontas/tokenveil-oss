@@ -261,6 +261,27 @@ mod tests {
         assert!(keys.open("messages.content:2", &sealed).is_err());
     }
 
+    /// Sealed by 2.0.0: an update of the cipher must not lose what servers
+    /// already stored.
+    #[test]
+    fn value_sealed_by_an_earlier_release_still_opens() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("master.key");
+        fs::write(&path, "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=\n").unwrap();
+        let keys = Keyring::read(&path).unwrap();
+        let sealed: Vec<u8> = (0..SEALED_BY_2_0_0.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&SEALED_BY_2_0_0[i..i + 2], 16).unwrap())
+            .collect();
+        assert_eq!(
+            keys.open_text("messages.content:1", &sealed).unwrap(),
+            "Lebrun"
+        );
+        assert!(keys.open("messages.content:2", &sealed).is_err());
+    }
+
+    const SEALED_BY_2_0_0: &str = "01a9ede86848b633ae2dbe7392e6b5f8c1d7be0392a7633287c769f7ad056772f5d70ce0645d02ed1f42b078989967130ed7b8";
+
     #[test]
     fn every_altered_byte_is_detected() {
         let (_dir, path) = key_file();

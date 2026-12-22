@@ -158,6 +158,14 @@ mod tests {
         assert!(verify("decoy", None).await.unwrap().is_none());
     }
 
+    /// Hashed by 2.0.0: an update of Argon2 must not lock anybody out.
+    #[test]
+    fn hash_of_an_earlier_release_still_verifies() {
+        const HASHED_BY_2_0_0: &str = "$argon2id$v=19$m=19456,t=2,p=1$K4zBTb5dUImaDw2gEuqcNQ$6hpLHzMTFADQMOB4j6kWCrmR/mf1Girmo8Lxpc/GP8w";
+        assert!(verify_now("fictitious-pass", HASHED_BY_2_0_0));
+        assert!(!verify_now("other", HASHED_BY_2_0_0));
+    }
+
     #[tokio::test]
     async fn pbkdf2_is_accepted_then_replaced() {
         let mut digest = [0; 32];
