@@ -4,7 +4,8 @@
 use std::num::NonZeroU32;
 use std::sync::OnceLock;
 
-use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString};
+use argon2::password_hash::phc::PasswordHash;
+use argon2::password_hash::{PasswordHasher, PasswordVerifier};
 use argon2::Argon2;
 use ring::pbkdf2;
 use tokio::sync::Semaphore;
@@ -86,9 +87,9 @@ async fn compute<T: Send + 'static>(
 
 /// Blocks the thread for some tens of milliseconds.
 pub fn hash_now(password: &str) -> Result<String, CryptoError> {
-    let salt = SaltString::encode_b64(&random::<16>()?).map_err(|_| CryptoError::Random)?;
+    let salt = random::<16>()?;
     Argon2::default()
-        .hash_password(password.as_bytes(), &salt)
+        .hash_password_with_salt(password.as_bytes(), &salt)
         .map(|hash| hash.to_string())
         .map_err(|_| CryptoError::Random)
 }

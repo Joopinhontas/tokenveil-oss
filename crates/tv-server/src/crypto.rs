@@ -118,7 +118,7 @@ impl Keyring {
             .current
             .cipher
             .encrypt(
-                XNonce::from_slice(&nonce),
+                &XNonce::from(nonce),
                 Payload {
                     msg: clear,
                     aad: place.as_bytes(),
@@ -145,7 +145,7 @@ impl Keyring {
             .ok_or(CryptoError::UnknownKey)?;
         key.cipher
             .decrypt(
-                XNonce::from_slice(nonce),
+                &XNonce::try_from(nonce).map_err(|_| CryptoError::Unreadable)?,
                 Payload {
                     msg: encrypted,
                     aad: place.as_bytes(),
