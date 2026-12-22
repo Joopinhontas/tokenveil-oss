@@ -72,7 +72,7 @@ COPY tools/licenses/web.mjs /licenses/
 RUN node /licenses/web.mjs > /web.txt
 
 FROM rust AS licenses
-RUN cargo install --locked cargo-about@0.9.3 \
+RUN cargo install --locked --features cli cargo-about@0.9.3 \
     && cargo about generate about.hbs --locked --output-file /rust.txt
 # The version that ort-sys links. When it changes, so do these two files.
 RUN grep -rqF "ms@1.31.0/" "$CARGO_HOME"/registry/src/*/ort-sys-*/build

@@ -154,7 +154,9 @@ jobs:
         run: |
           tags=(--tag "$IMAGE:$VERSION")
           [[ $PRERELEASE == true ]] || tags+=(--tag "$IMAGE:latest")
-          docker buildx imagetools create "${tags[@]}" $(printf "$IMAGE@sha256:%s " *)
+          refs=()
+          for digest in *; do refs+=("$IMAGE@sha256:$digest"); done
+          docker buildx imagetools create "${tags[@]}" "${refs[@]}"
           digest=$(docker buildx imagetools inspect "$IMAGE:$VERSION" --format '{{json .Manifest}}' | jq -r .digest)
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - name: Provenance of the image
