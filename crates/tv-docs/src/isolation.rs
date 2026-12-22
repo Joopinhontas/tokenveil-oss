@@ -112,6 +112,10 @@ mod linux {
         open
     }
 
+    /// fchmodat2 (Linux 6.6) has the same number on every architecture, but
+    /// libc only names it on some of them, x86_64 included and aarch64 not.
+    const SYS_FCHMODAT2: libc::c_long = 452;
+
     /// Seccomp: what Landlock does not cover, or only on recent kernels.
     pub fn refuse_calls() -> Result<(), Box<dyn std::error::Error>> {
         let refused = [
@@ -150,7 +154,7 @@ mod linux {
             // or the database closed to the server itself.
             libc::SYS_fchmod,
             libc::SYS_fchmodat,
-            libc::SYS_fchmodat2,
+            SYS_FCHMODAT2,
             libc::SYS_fchown,
             libc::SYS_fchownat,
             libc::SYS_utimensat,
@@ -213,5 +217,11 @@ mod linux {
         let value = u64::from(value.unsigned_abs());
         let condition = SeccompCondition::new(place, SeccompCmpArgLen::Dword, operator, value)?;
         SeccompRule::new(vec![condition])
+    }
+
+    #[cfg(all(test, target_arch = "x86_64"))]
+    #[test]
+    fn fchmodat2_has_the_number_libc_gives_where_it_names_it() {
+        assert_eq!(SYS_FCHMODAT2, libc::SYS_fchmodat2);
     }
 }
