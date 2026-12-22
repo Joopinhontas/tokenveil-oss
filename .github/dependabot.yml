@@ -1,4 +1,6 @@
-# Weekly, grouped updates. A version must be a few days old before it is proposed.
+# Weekly updates. A version must be a few days old before it is proposed.
+# Minor and patch updates come grouped; each major one comes alone, so that
+# one breaking change does not hold back the others.
 version: 2
 
 updates:
@@ -12,6 +14,7 @@ updates:
     groups:
       cargo:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: npm
@@ -21,9 +24,14 @@ updates:
       day: monday
     cooldown:
       default-days: 7
+    ignore:
+      # svelte-check does not accept TypeScript 7 yet.
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
     groups:
       npm:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: docker
@@ -33,9 +41,15 @@ updates:
       day: monday
     cooldown:
       default-days: 7
+    ignore:
+      # Node moves from one LTS release to the next by hand: odd majors are
+      # never LTS.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
     groups:
       docker:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
@@ -48,4 +62,5 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     open-pull-requests-limit: 5
