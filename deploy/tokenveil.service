@@ -1,0 +1,52 @@
+# systemd unit for the stand-alone binary. Installation: docs/install.md.
+[Unit]
+Description=TokenVeil, privacy layer for AI tools
+Documentation=https://github.com/Joopinhontas/tokenveil-oss
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/tokenveil serve
+# Optional settings, one TOKENVEIL_NAME=value per line.
+EnvironmentFile=-/etc/tokenveil/tokenveil.env
+Environment=TOKENVEIL_DATA_DIR=/var/lib/tokenveil
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+
+DynamicUser=yes
+StateDirectory=tokenveil
+StateDirectoryMode=0700
+UMask=0077
+
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+PrivateUsers=yes
+ProcSubset=pid
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+ProtectSystem=strict
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+# Refused calls fail instead of killing the process: thread libraries try some.
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

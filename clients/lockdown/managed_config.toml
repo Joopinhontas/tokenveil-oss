@@ -1,0 +1,16 @@
+model_provider = "tokenveil"
+
+[model_providers.tokenveil]
+name = "TokenVeil"
+base_url = "https://tokenveil.example.com/gateway/openai/v1"
+wire_api = "responses"
+
+[model_providers.tokenveil.auth]
+command = "/bin/sh"
+args = ["-c", 'exec cat "${CODEX_HOME:-$HOME/.codex}/tokenveil.key"']
+
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false

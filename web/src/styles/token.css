@@ -1,0 +1,80 @@
+/*
+ * A masked value has two faces in one element. `.tk-real` is what the person
+ * wrote, `.tk-veil` is what left the network. `[data-view="veiled"]` on any
+ * ancestor turns them over. Global on purpose: Markdown rendering builds these
+ * elements outside of Svelte.
+ */
+/* Keeps the text for screen readers inside the value: it would otherwise stretch, then scroll, the whole sheet. */
+.tk {
+  position: relative;
+  cursor: pointer;
+}
+.tk-real {
+  padding: 0.04em 0.16em 0.06em;
+  margin: 0 -0.04em;
+  background: repeating-linear-gradient(-45deg, var(--veil-mark) 0 1.5px, transparent 1.5px 4.5px);
+  box-shadow: inset 0 -2px 0 var(--veil);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+.tk-veil {
+  display: none;
+  max-width: 100%;
+  padding: 0 0.62em 0 1.45em;
+  background-color: var(--veil-solid);
+  background-image: var(--cap);
+  background-repeat: no-repeat;
+  background-size: 1.05em 100%;
+  clip-path: polygon(0.45em 0, calc(100% - 0.45em) 0, 100% 50%, calc(100% - 0.45em) 100%, 0.45em 100%, 0 50%);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.9em;
+  font-stretch: 80%;
+  font-weight: 620;
+  letter-spacing: 0.015em;
+  line-height: 1.5;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+/* The left cap has one hatching per family: see `--cap` below. Brackets are part of the copied text, the cut shape shows them already. */
+.tk-veil i {
+  font-size: 0;
+  font-style: normal;
+}
+.tk[data-family="identity"] {
+  --cap: repeating-linear-gradient(-45deg, rgb(255 255 255 / 75%) 0 1px, transparent 1px 3.5px);
+}
+.tk[data-family="contact"] {
+  --cap: repeating-linear-gradient(45deg, rgb(255 255 255 / 75%) 0 1px, transparent 1px 3.5px);
+}
+.tk[data-family="network"] {
+  --cap: repeating-linear-gradient(0deg, rgb(255 255 255 / 70%) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 70%) 0 1px, transparent 1px 4px);
+}
+.tk[data-family="finance"] {
+  --cap: repeating-linear-gradient(0deg, rgb(255 255 255 / 80%) 0 1px, transparent 1px 3px);
+}
+.tk[data-family="secret"] {
+  --cap: linear-gradient(rgb(255 255 255 / 62%), rgb(255 255 255 / 62%));
+}
+.tk[data-family="custom"] {
+  --cap: repeating-linear-gradient(90deg, rgb(255 255 255 / 80%) 0 1px, transparent 1px 3px);
+}
+[data-view="veiled"] .tk-real {
+  display: none;
+}
+[data-view="veiled"] .tk-veil {
+  display: inline-block;
+}
+/* The back end no longer knows the value: only the token can be shown. */
+.tk[data-lost] .tk-veil {
+  display: inline-block;
+  background-color: var(--ink-3);
+}
+.tk:hover .tk-real {
+  background: var(--veil-mark);
+}
+.tk:hover .tk-veil {
+  filter: brightness(1.12);
+}

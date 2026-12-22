@@ -1,0 +1,22 @@
+[package]
+name = "e2e-gateway"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The real gateway, with an engine that knows every planted value"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+tv-core = { path = "../../../crates/tv-core" }
+tv-engine = { path = "../../../crates/tv-engine" }
+tv-gateway = { path = "../../../crates/tv-gateway" }
+
+[workspace]
+
+# Detection in a debug build takes seconds per request.
+[profile.dev]
+opt-level = 2
+debug = false

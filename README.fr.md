@@ -1,154 +1,183 @@
-<p align="center">
-  <img src="static/brand/logo-mark.svg" width="96" alt="Logo TokenVeil" />
-</p>
-
-<h1 align="center">TokenVeil - Édition Community</h1>
-
-<p align="center">
-  <a href="../../actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Joopinhontas/tokenveil-oss/ci.yml?branch=master&label=CI" alt="CI status"></a>
-  <a href="#essayer-en-60-secondes"><img src="https://img.shields.io/badge/taux%20de%20fuite-0%25-brightgreen" alt="Taux de fuite mesuré 0%"></a>
-  <a href="../../releases"><img src="https://img.shields.io/github/v/release/Joopinhontas/tokenveil-oss?include_prereleases&label=release" alt="Dernière release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-ELv2-blue.svg" alt="Licence : Elastic License 2.0"></a>
-  <a href="https://github.com/Joopinhontas/claude-repo-audit"><img src="https://img.shields.io/badge/repo%20grade-C%20(78%2F100)-f2c744" alt="Repo grade C (78/100)"></a>
-  <a href="https://github.com/Joopinhontas/claude-repo-audit"><img src="https://img.shields.io/badge/vibe%20score-34%2F100-8ac926" alt="Vibe Score 34/100"></a>
-  <br>
-  <a href="#essayer-en-60-secondes"><img src="https://img.shields.io/badge/deploy-docker%20compose-2496ED?logo=docker&logoColor=white" alt="Docker"></a>
-  <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
-  <img src="https://img.shields.io/badge/self--hosted-100%25-2b2924" alt="Auto-hébergé">
-  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/Joopinhontas/tokenveil-oss?style=social" alt="Étoiles GitHub"></a>
-</p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/hero-fr-dark-small.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/hero-fr-light-small.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-fr-dark.svg">
+  <img src="docs/images/hero-fr-light.svg" width="100%" alt="TokenVeil. Écrivez normalement. Vous écrivez : Claire Morel (claire.morel@vauban.example) ne peut plus ouvrir 10.24.8.31 depuis que son mot de passe est Tulipe!47. L'IA reçoit PERSON_1, EMAIL_ADDRESS_1, IP_INTERNAL_1 et PASSWORD_1 à la place.">
+</picture>
 
 <p align="center">
-  <a href="https://www.producthunt.com/products/tokenveil?utm_source=badge-featured&amp;utm_medium=badge" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1198027&amp;theme=dark">
-      <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1198027&amp;theme=light" alt="TokenVeil - Featured on Product Hunt" width="250" height="54">
-    </picture>
-  </a>
+  <a href="#installer"><b>Installer</b></a> &nbsp;·&nbsp;
+  <a href="#claude-code-et-codex"><b>Claude Code et Codex</b></a> &nbsp;·&nbsp;
+  <a href="#pour-toute-une-entreprise"><b>Entreprises</b></a> &nbsp;·&nbsp;
+  <a href="#ce-qui-passe-au-travers"><b>Fuites mesurées</b></a> &nbsp;·&nbsp;
+  <a href="docs/"><b>Documentation</b></a> &nbsp;·&nbsp;
+  <a href="README.md"><b>English</b></a>
 </p>
 
-Une interface de chat auto-hébergée pour Claude, Gemini, Vertex AI, Bedrock, OpenAI et Mistral qui **anonymise automatiquement les données sensibles avant qu'elles n'atteignent le LLM** (PII, IP internes, clés API/secrets, IBAN, cartes bancaires, références clients...), et restaure de façon transparente les vraies valeurs dans la réponse affichée. **Les données réelles ne quittent jamais votre infrastructure.**
+TokenVeil se place entre votre équipe et l'IA. Il repère les noms, les secrets et les numéros de compte dans ce que les gens envoient, remplace chacun par un jeton, puis remet les vraies valeurs dans la réponse. Vous l'hébergez. La détection tourne sur votre machine, sans carte graphique et sans appeler personne.
 
-Ce dépôt est l'**édition Community** : entièrement fonctionnelle, code ouvert, libre à auto-héberger. Clonez, `docker compose up`, et vous avez un proxy IA privé qui tourne en deux minutes.
+## Installer
 
-> 🇬🇧 English version: [README.md](README.md)
+Il faut Docker et 2 Go de mémoire libre au minimum, 3 Go recommandés : les modèles de détection prennent environ 1,2 Go une fois chargés, et chaque grand texte en cours d'analyse ajoute quelques centaines de mégaoctets. Les grandes analyses passent chacune leur tour, voir `heavy_analyses` dans [Configuration](docs/configuration.md).
 
-> Non affilié, ni approuvé ni sponsorisé par les fournisseurs d'IA supportés. Les noms de produits et marques cités appartiennent à leurs détenteurs respectifs. TokenVeil est un client indépendant qui utilise ces modèles via l'abonnement ou l'accès API propre de chaque utilisateur.
-
----
-
-## Essayer en 60 secondes
-
-```bash
-git clone https://github.com/Joopinhontas/tokenveil-oss.git
-cd tokenveil-oss
-cp .env.example .env          # puis renseignez ANON_DB_KEY + un login WEBAPP_USERS (voir le fichier)
-docker compose up -d --build  # build léger : aucun modèle ML à télécharger
+```sh
+curl -fsSLO https://raw.githubusercontent.com/Joopinhontas/tokenveil-oss/master/docker-compose.yml
+docker compose up -d
+docker compose logs tokenveil      # affiche votre code d'installation
 ```
 
-Ouvrez **http://localhost:8500**, connectez-vous, liez un compte IA (une clé API Gemini gratuite sur aistudio.google.com est le plus rapide), et collez un log plein d'IP, d'e-mails et de clés API. Regardez-les se faire tokeniser avant d'atteindre le modèle, puis restaurer dans la réponse.
+Ouvrez `http://localhost:8500` et entrez le code. Cinq étapes suivent : votre compte, votre fournisseur d'IA, la connexion des employés, les outils que l'IA peut utiliser, et une vérification finale qui montre la détection à l'œuvre. Aucun fichier à modifier.
 
-Plutôt terminal ? Mesurez directement l'anonymiseur :
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/shot-chat-fr-dark.webp">
+  <img src="docs/images/shot-chat-fr-light.webp" width="100%" alt="Le chat, avec des données de démonstration : chaque valeur que l'IA ne voit jamais est marquée dans la conversation.">
+</picture>
 
-```bash
-pip install -r requirements.txt
-python3 tools/fuzz_anon.py --n 3000   # PII synthétiques aléatoires, mesure le taux de fuite
-```
+## Comment ça marche
 
----
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/flow-fr-dark-small.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/flow-fr-light-small.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-fr-dark.svg">
+  <img src="docs/images/flow-fr-light.svg" width="100%" alt="Votre équipe envoie Claire Morel à TokenVeil, dans votre réseau. TokenVeil envoie PERSON_1 au fournisseur d'IA, à l'extérieur. La réponse fait le même chemin en sens inverse.">
+</picture>
 
-## Community vs Enterprise
+Une même valeur garde le même jeton dans toute la conversation : l'IA peut donc suivre qui a fait quoi. Un clic montre exactement ce qu'elle a reçu.
 
-TokenVeil se décline en deux éditions qui partagent **exactement le même produit** (UI, auth, providers, stockage, Docker) et ne diffèrent que par le **moteur de détection** derrière une interface unique (`anon_engine.py`).
-
-| | **Community** (ce dépôt) | **Enterprise** (commercial) |
-|---|---|---|
-| Moteur | Regex, sans dépendance | Microsoft Presidio + spaCy NER (fr/en) + ML |
-| Installation | Quelques secondes, tourne partout | Embarque ~1 Go de modèles |
-| E-mails, IP, MAC, IBAN, cartes, téléphones, secrets | ✅ | ✅ |
-| Clés API / tokens / mots de passe (AWS, GitHub, Stripe, JWT, PEM...) | ✅ | ✅ |
-| Noms après une civilité (`M. Dupont`) | ✅ | ✅ |
-| **Noms / organisations / lieux en texte libre** (sans titre, en prose) | ❌ | ✅ |
-| Lexique de prénoms, heuristiques CamelCase/User-Agent/query-param | ❌ | ✅ |
-| Taux de fuite mesuré | ~0 % sur les catégories déterministes | **0 %** sur 3 340+ valeurs, noms en texte libre inclus ([benchmark](https://tokenveil.eu/benchmark)) |
-| Chat multi-providers, comptes locaux, admin, journal d'audit | ✅ | ✅ |
-| Anonymisation de fichiers (joindre .docx/.xlsx/.pdf, OCR) | ❌ | ✅ |
-| Auth LDAP / Active Directory + quotas de sièges multi-tenant | ❌ | ✅ |
-| Licence / limite de sièges | Aucune (gratuit, jamais bloqué) | Sous licence |
-| Support & licence | Autonome, ELv2 | Licence commerciale + support |
-
-Le moteur Community est réellement utile et permet d'évaluer tout le produit. Le moteur Enterprise apporte la précision sur les cas réels difficiles (un nom de client noyé dans une stack trace, une organisation en prose). Il se branche derrière la même interface, rien d'autre ne change dans le code.
-
-**Licence Enterprise / commerciale :** [contact@tokenveil.eu](mailto:contact@tokenveil.eu)
-
----
-
-## Fonctionnement
-
-**Les vraies valeurs ne franchissent jamais la frontière réseau vers le modèle.** La tokenisation se fait côté serveur, en mémoire, avant l'appel sortant. La détokenisation se fait après la réponse, aussi en mémoire. Le fournisseur ne voit que du texte tokenisé en entrée et en sortie.
-
-### Facturation Claude par utilisateur (pas de clé API partagée)
-
-Chaque utilisateur peut lier **son propre** abonnement Claude Pro/Max via un flux OAuth intégré. Le backend pilote `claude setup-token` (commande officielle du CLI Claude Code) via un pseudo-terminal, capture le token OAuth longue durée, et le stocke chiffré (Fernet) sur disque, isolé par utilisateur. Les prompts passent par l'abonnement de l'utilisateur, pas par une clé API partagée facturée. (Gemini, OpenAI, Mistral, Vertex, Bedrock se lient par clé API.)
-
-### Transparence en direct
-
-Pendant la frappe, l'UI montre en temps réel ce qui serait envoyé au modèle sous forme anonymisée. Chaque message envoyé a aussi un bouton « voir ce qui a été envoyé » révélant la charge tokenisée réelle qui a quitté le serveur. Rien de l'anonymisation n'est caché à l'utilisateur.
-
----
-
-## Données au repos
-
-- **Messages** : seule la version *anonymisée* est stockée. Le texte réel n'est jamais persisté en clair.
-- **Mapping jeton ↔ valeur** : par conversation, chiffré Fernet au repos (clé `ANON_DB_KEY`). Déchiffré uniquement en mémoire, pour afficher la vue désanonymisée au propriétaire authentifié.
-- **Identifiants des comptes liés** (tokens OAuth, clés API, mot de passe du compte de service LDAP) : chiffrés Fernet, permissions `600`, jamais journalisés.
-
-## Authentification
-
-- `AUTH_BACKEND=local` : comptes locaux (`WEBAPP_USERS` dans `.env`, ou créés depuis l'UI admin). Hachés PBKDF2.
-- `AUTH_BACKEND=ldap` : bind+search sur votre LDAP/Active Directory existant, avec restriction de groupe optionnelle et quotas de sièges par groupe.
-
-## Sécurité
-
-Même l'édition Community embarque du durcissement de prod (voir [`middleware.py`](src/tokenveil/middleware.py)) : Content-Security-Policy stricte sans origine tierce, en-têtes anti-clickjacking, HSTS derrière TLS, et un limiteur de débit anti-abus. Les sessions sont des jetons aléatoires, le brute-force de connexion est limité par compte et par IP.
-
-## Installation
-
-**Docker (recommandé) :** voir [Essayer en 60 secondes](#essayer-en-60-secondes). Le dossier `./data` est le seul état à sauvegarder (base SQLite + mapping chiffré + comptes liés) ; c'est un volume monté, donc rebuilder pour mettre à jour le code n'y touche jamais.
-
-**Sans Docker :**
-
-```bash
-python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env          # renseignez ANON_DB_KEY, WEBAPP_USERS, AUTH_BACKEND
-uvicorn app:app --host 0.0.0.0 --port 8500
-```
-
-Lier un abonnement Claude (pas les providers par clé API) nécessite en plus le CLI `claude` sur le `PATH` ; l'image Docker l'installe pour vous.
-
-## Stack technique
-
-| Couche | Choix |
+| Vous écrivez | L'IA reçoit |
 |---|---|
-| Backend | FastAPI (Python 3.12) |
-| Frontend | Vanilla JS/HTML/CSS, sans étape de build |
-| Anonymisation | **Community :** moteur regex sans dépendance · **Enterprise :** Presidio + spaCy NER + ML |
-| Auth | Local (PBKDF2) ou LDAP/AD (`ldap3`) |
-| Stockage | SQLite, Fernet (`cryptography`) au repos |
-| Sécurité | CSP + en-têtes + rate limiting (`middleware.py`) |
+| `Claire Morel, 14 rue des Acacias, 1050 Ixelles` | `<PERSON_1>, <LOCATION_1>, <LOCATION_2>` |
+| `IBAN BE71 0961 2345 6769` | `IBAN <IBAN_CODE_1>` |
+| `appeler le +44 20 7946 0958 ou le 0470 12 34 56` | `appeler le <PHONE_NUMBER_1> ou le <PHONE_NUMBER_2>` |
+| `SIRET 732 829 320 00074` | `SIRET <COMPANY_ID_1>` |
+| `Serveur 10.24.8.31, mot de passe : Tulipe!47` | `Serveur <IP_INTERNAL_1>, mot de passe : <PASSWORD_1>` |
 
-## Licence
+Des règles et des clés de contrôle s'occupent des numéros et des secrets. Trois petits modèles de langage trouvent les noms, les entreprises et les lieux. Les formats des pays francophones et anglophones sont couverts en premier, et [la liste par pays](docs/detection-countries.md) précise ce que chacun demande. Vos noms de projets, noms de code et autres mots maison vont dans les **Termes protégés**.
 
-Code disponible sous [Elastic License 2.0](LICENSE). Vous pouvez lire, auditer, auto-héberger et modifier ce code. Vous ne pouvez **pas** l'offrir en service hébergé/managé à des tiers, ni contourner le système de licence. Licence de déploiement commercial et moteur Enterprise : [contact@tokenveil.eu](mailto:contact@tokenveil.eu).
+## Claude Code et Codex
 
----
+Les deux fonctionnent comme avant. Leurs échanges passent par TokenVeil, y compris les fichiers qu'ils lisent et le résultat des commandes qu'ils lancent.
+
+```sh
+curl -fsSL https://tokenveil.example.com/connect/claude-code.sh | sh
+curl -fsSL https://tokenveil.example.com/connect/codex.sh | sh
+```
+
+Votre serveur donne lui-même ces commandes, sans rien à installer, et une autre pour Windows. `disconnect` à la place de `connect` remet vos réglages comme ils étaient. Pour vous seul, sans serveur, lancez `tokenveil gateway`, puis `tokenveil setup claude-code`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/shot-claude-code-fr-dark.webp">
+  <img src="docs/images/shot-claude-code-fr-light.webp" width="100%" alt="La page Claude Code et Codex : une commande fait passer l'outil par TokenVeil.">
+</picture>
+
+Un secret revient sur votre écran, jamais dans une commande que l'IA veut lancer. Sinon, une page web piégée pourrait lui demander d'envoyer `<PASSWORD_1>` quelque part, et TokenVeil y mettrait le mot de passe.
+
+## Pour toute une entreprise
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/shot-contract-fr-dark.webp">
+  <img src="docs/images/shot-contract-fr-light.webp" width="100%" alt="Page d'administration du contrat d'entreprise, avec des données de démonstration.">
+</picture>
+
+**Un contrat, tout le monde est couvert.** Branchez une fois le contrat IA de l'entreprise. Les employés se connectent et écrivent. La clé du fournisseur n'arrive jamais sur un poste.
+
+</td>
+<td width="50%" valign="top">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/shot-usage-fr-dark.webp">
+  <img src="docs/images/shot-usage-fr-light.webp" width="100%" alt="Page de consommation, par personne, avec des données de démonstration.">
+</picture>
+
+**La consommation, sans espionner.** Jetons par personne, modèle et connexion, avec export CSV. Le contenu des messages n'est pas montré aux administrateurs.
+
+</td>
+</tr>
+</table>
+
+- **Connexion :** comptes locaux, LDAP ou Active Directory, et SSO en OpenID Connect (Entra ID, Google, Okta, Keycloak).
+- **Comptes IA personnels :** coupés tant qu'un administrateur ne les autorise pas, fournisseur par fournisseur.
+- **Stockage :** les conversations et les vraies valeurs sont chiffrées sur votre disque. Un conteneur, un volume, une commande pour sauvegarder.
+- **Réseaux fermés :** avec un modèle installé chez vous, rien n'a besoin d'Internet.
+
+| Fournisseur | Comment il se branche |
+|---|---|
+| Anthropic, OpenAI, Mistral, Gemini (payant) | Clé de l'organisation |
+| Azure OpenAI | Application Entra ID ou clé de ressource |
+| Amazon Bedrock | Clé IAM, rôle STS ou clé Bedrock |
+| Google Vertex AI | Compte de service |
+| GitHub Copilot Business, Enterprise | GitHub App de votre organisation |
+| Ollama, vLLM, LM Studio | Adresse de votre serveur |
+
+[Ce que les conditions de chaque fournisseur autorisent](docs/company-contracts.md), avec les sources.
+
+## En cas de doute, il bloque
+
+Si la détection échoue, si la base est verrouillée ou si un fichier est illisible, le message ne part pas. Une erreur vous dit pourquoi. Aucun chemin du code n'envoie le texte d'origine en secours.
+
+TokenVeil n'a pas de télémétrie et ne charge rien chez un tiers.
+
+## Ce qui passe au travers
+
+Aucun détecteur n'attrape toutes les valeurs sensibles, celui-ci compris. Nous le mesurons donc, sur des textes que les auteurs des règles n'avaient jamais vus.
+
+205 textes et 941 valeurs sensibles, écrits par quelqu'un qui n'a pas écrit les règles, et jamais lus par personne pendant les réglages du moteur :
+
+| Test à l'aveugle | Valeurs passées entières | Texte ordinaire masqué à tort |
+|---|---|---|
+| Textes de bureau (mails, contrats, comptes rendus) | 3,8 % (9 sur 236) | 8,4 % |
+| Cas difficiles (voix dictée, journaux, tickets) | 5,8 % (26 sur 449) | 2,4 % |
+| Ce qu'envoie un agent de code (terminal, configuration, `git log`) | 9,4 % (24 sur 256) | 4,9 % |
+
+**Face aux autres détecteurs open source**, sur les mêmes textes, chacun avec ses réglages par défaut, dans un conteneur sans réseau :
+
+| Outil | Valeurs passées entières | Texte ordinaire masqué à tort |
+|---|---|---|
+| **TokenVeil** | **6,3 %** | 5,2 % |
+| pii-roundtrip | 14,7 % | 26,0 % |
+| PrivAiTe | 29,6 % | 10,9 % |
+| Presidio, langue détectée par texte | 33,3 % | 30,0 % |
+| PII Guard | 34,1 % | 3,6 % |
+| Presidio en anglais (le défaut de LiteLLM) | 44,0 % | 23,9 % |
+| maskwire (règles seules, sans les noms) | 90,3 % | 0 % |
+
+À lire pour ce que c'est : notre test, sur notre terrain. Les textes couvrent ce pour quoi TokenVeil est fait (formats français, journaux, agents de code), et le moteur a été réglé sur une autre moitié du même jeu. [Les textes, le juge et le conteneur de chaque outil sont dans `bench/`](bench/) : refaites la mesure et dites-nous où nous nous trompons.
+
+[La méthode et les autres tests](docs/detection.md).
+
+**Ce qu'il ne fait pas**
+
+- Il cache des valeurs, pas le sens. « Le seul dentiste de notre village » désigne toujours quelqu'un.
+- Il lit surtout le français et l'anglais. Dans les autres langues, il trouve des formats et des noms, avec plus d'oublis.
+- Les images ne peuvent pas être fouillées. La passerelle les bloque, et elles sont grisées dans les copies masquées des documents.
+- Ce n'est pas une anonymisation au sens du RGPD : vous gardez la clé, les données restent donc personnelles.
+
+Pour un texte important, lisez l'aperçu avant d'envoyer.
+
+## Projets
+
+*En développement.* Instructions et fichiers partagés, conversations à plusieurs, exécution de code, recherche web et connecteurs, avec le même voile sur tout ce qui sort.
 
 ## Documentation
 
-- [ARCHITECTURE.md](docs/ARCHITECTURE.fr.md) - l'idée et les principes de conception.
-- [INSTALL.md](docs/INSTALL.fr.md) - installer (Docker, quelques minutes).
-- [CONFIG.md](docs/CONFIG.fr.md) - configurer (auth, providers, mots-clés, reverse proxy).
-- [SECURITY.md](docs/SECURITY.fr.md) - sécurité et confidentialité, pour un DSI/RSSI/DPO.
+La documentation est en anglais.
 
-Méthodologie de mesure de l'anonymisation : [tokenveil.eu/benchmark](https://tokenveil.eu/benchmark).
+| Pour | Lire |
+|---|---|
+| Mettre en place HTTPS, LDAP, le SSO ou un réseau fermé | [Installation](docs/install.md) |
+| Sauvegarder, mettre à jour, diagnostiquer | [Exploitation](docs/operations.md) |
+| Tout régler par fichiers ou variables d'environnement | [Configuration](docs/configuration.md) |
+| Empêcher les développeurs de contourner la passerelle | [Verrouillage](docs/lockdown.md) |
+| Comprendre les garanties et le code | [Architecture et contrats](docs/CONTRACTS.md) |
+
+Écrit en Rust et en Svelte, livré en un seul programme. Pour le construire vous-même : `cargo build --release`, puis `tools/models/fetch.sh models`.
+
+## Licence
+
+[Apache 2.0](LICENSE). Pas d'édition payante, pas de limite d'utilisateurs.
+
+Les modèles sont [openmasq ner-multilingual](https://huggingface.co/openmasq/ner-multilingual) (Apache-2.0), [eu-pii-anonimization-multilang-v3](https://huggingface.co/bardsai/eu-pii-anonimization-multilang-v3) de bards.ai (Apache-2.0) et [rampart](https://huggingface.co/nationaldesignstudio/rampart) de National Design Studio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). TokenVeil n'est affilié à aucun des fournisseurs d'IA cités ici.

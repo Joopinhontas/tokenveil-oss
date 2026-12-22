@@ -1,0 +1,163 @@
+/* Content of replies, built outside of Svelte by lib/markdown. */
+.md {
+  overflow-wrap: break-word;
+}
+.md > * + * {
+  margin-top: 0.85em;
+}
+.md > :is(h1, h2, h3, h4) {
+  margin-top: 1.5em;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md > * + :is(p, ul, ol, .md-code, .md-table):is(h1 + *, h2 + *, h3 + *, h4 + *) {
+  margin-top: 0.45em;
+}
+.md :is(h1, h2, h3, h4) {
+  font-weight: 660;
+  line-height: 1.3;
+}
+.md :is(h1, h2) {
+  font-size: var(--text-l);
+}
+.md :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.md li + li {
+  margin-top: 0.3em;
+}
+.md li > :is(ul, ol) {
+  margin-top: 0.3em;
+}
+.md li::marker {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.md li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+.md li > input[type="checkbox"] {
+  margin: 0 0.5em 0 -1.4em;
+}
+.md strong {
+  font-weight: 680;
+}
+.md blockquote {
+  margin-inline: 0;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-left: 1px solid var(--edge);
+  color: var(--ink-2);
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.md :not(pre) > code {
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  background: var(--sunk);
+  font-size: 0.875em;
+}
+[data-view="veiled"] .md :not(pre) > code,
+[data-view="veiled"] .md-code {
+  background: var(--sheet);
+}
+.md-code {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--sunk);
+}
+.md-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 2px 4px 0 14px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.md-code-bar .icon-btn {
+  width: 34px;
+  height: 30px;
+}
+@media (pointer: coarse) {
+  .md-code-bar .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+.md pre {
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-radius: var(--r-panel);
+  background: var(--sunk);
+  font-size: var(--text-s);
+  line-height: 1.65;
+  tab-size: 2;
+}
+.md-code pre {
+  padding-top: 4px;
+  background: none;
+}
+.md-table {
+  overflow-x: auto;
+}
+/* A cell takes the width of its longest value: the table scrolls, an address is not cut in pieces. */
+.md-table :is(th, td) + :is(th, td) {
+  min-width: 8.5em;
+}
+.md-table .tk-real {
+  overflow-wrap: normal;
+}
+.md table {
+  border-collapse: collapse;
+  font-size: var(--text-ui);
+}
+.md :is(th, td) {
+  padding: 7px 18px 7px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md th {
+  border-color: var(--edge);
+  font-weight: 620;
+}
+.md :is(th, td)[align="right"] {
+  text-align: right;
+}
+.md :is(th, td)[align="center"] {
+  text-align: center;
+}
+
+/* Code: weight and ink only. Blue belongs to masked values. */
+.hljs-comment,
+.hljs-quote {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-title,
+.hljs-section,
+.hljs-name,
+.hljs-built_in {
+  font-weight: 700;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-attribute,
+.hljs-number,
+.hljs-literal,
+.hljs-symbol {
+  color: var(--ink-2);
+}
+.hljs-addition {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hljs-deletion {
+  text-decoration: line-through;
+}

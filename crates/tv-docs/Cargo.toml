@@ -1,0 +1,45 @@
+[package]
+name = "tv-docs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+encoding_rs.workspace = true
+hayro.workspace = true
+hayro-interpret.workspace = true
+image.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tv-core.workspace = true
+zip.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+landlock.workspace = true
+libc.workspace = true
+seccompiler.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+# They start themselves again as the isolated reader.
+[[test]]
+name = "worker"
+harness = false
+
+[[test]]
+name = "isolation"
+harness = false
+
+[[test]]
+name = "hostile"
+harness = false
+
+[lints]
+workspace = true

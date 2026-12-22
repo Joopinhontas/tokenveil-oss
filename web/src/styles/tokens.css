@@ -1,0 +1,108 @@
+/* Design tokens. The reasons are in DESIGN.md, at the root of the repository. */
+:root {
+  color-scheme: light;
+  --ground: #e6e1d6;
+  --sheet: #fbfaf7;
+  --raised: #ffffff;
+  --sunk: #f1eee7;
+  --veiled: #e8ebf8;
+  --ink: #1c1912;
+  --ink-2: #504a3d;
+  --ink-3: #686153;
+  --on-ink: #fbfaf7;
+  --line: #d6cfc0;
+  --edge: #8d8573;
+  --veil: #2b3fae;
+  --veil-solid: #2f45bd;
+  --veil-mark: #c9d0f2;
+  --veil-line: #c3cbee;
+  --bare: #9c3b16;
+  --bare-soft: #fbe9df;
+  --bare-line: #e0a88e;
+  --hover: rgb(28 25 18 / 6%);
+  --press: rgb(28 25 18 / 11%);
+  --shade: rgb(28 25 18 / 38%);
+  --float: 0 1px 2px rgb(28 25 18 / 8%), 0 12px 32px -6px rgb(28 25 18 / 22%);
+  --tint-alpha: 0.2;
+
+  --sans: "Archivo", "Archivo fallback", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-s: 0.8125rem;
+  --text-ui: 0.875rem;
+  --text-body: 0.96875rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-display: 1.875rem;
+
+  --r-sheet: 14px;
+  --r-panel: 10px;
+  --r-field: 8px;
+  --r-small: 5px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 140ms;
+  --control: 36px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #110f0b;
+    --sheet: #1a1813;
+    --raised: #25221b;
+    --sunk: #14120e;
+    --veiled: #161a2b;
+    --ink: #ece8e1;
+    --ink-2: #bcb4a4;
+    --ink-3: #9d9585;
+    --on-ink: #1a1813;
+    --line: #363126;
+    --edge: #776f5f;
+    --veil: #aebcff;
+    --veil-solid: #4358cf;
+    --veil-mark: #38427c;
+    --veil-line: #323b68;
+    --bare: #f3a17e;
+    --bare-soft: #3a2118;
+    --bare-line: #7c472f;
+    --hover: rgb(236 232 225 / 7%);
+    --press: rgb(236 232 225 / 13%);
+    --shade: rgb(0 0 0 / 58%);
+    --float: 0 1px 2px rgb(0 0 0 / 40%), 0 14px 36px -6px rgb(0 0 0 / 62%);
+    --tint-alpha: 0.24;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #110f0b;
+  --sheet: #1a1813;
+  --raised: #25221b;
+  --sunk: #14120e;
+  --veiled: #161a2b;
+  --ink: #ece8e1;
+  --ink-2: #bcb4a4;
+  --ink-3: #9d9585;
+  --on-ink: #1a1813;
+  --line: #363126;
+  --edge: #776f5f;
+  --veil: #aebcff;
+  --veil-solid: #4358cf;
+  --veil-mark: #38427c;
+  --veil-line: #323b68;
+  --bare: #f3a17e;
+  --bare-soft: #3a2118;
+  --bare-line: #7c472f;
+  --hover: rgb(236 232 225 / 7%);
+  --press: rgb(236 232 225 / 13%);
+  --shade: rgb(0 0 0 / 58%);
+  --float: 0 1px 2px rgb(0 0 0 / 40%), 0 14px 36px -6px rgb(0 0 0 / 62%);
+  --tint-alpha: 0.24;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
+}

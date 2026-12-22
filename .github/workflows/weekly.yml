@@ -1,0 +1,165 @@
+# Weekly checks against what changes without us: the latest Claude Code and
+# Codex next to an old version of each, since users do not all update, the detection corpus, new vulnerabilities. No AI account and no paid
+# secret: the clients talk to a pretend provider inside a container without network.
+# When something fails, one issue is opened and then updated, never one per week.
+name: weekly
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  clients:
+    name: Claude Code ${{ matrix.claude }} and Codex ${{ matrix.codex }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { claude: latest, codex: latest }
+          # It sends the employee key to its vendor unless the setup prevents it.
+          - { claude: 2.1.285, codex: 0.142.0 }
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install the clients
+        # The point of this job is to follow the newest versions, so no lockfile.
+        env:
+          CLAUDE: ${{ matrix.claude }}
+          CODEX: ${{ matrix.codex }}
+        run: | # zizmor: ignore[adhoc-packages]
+          npm install --prefix "$RUNNER_TEMP/clients" --no-audit --no-fund \
+            "@anthropic-ai/claude-code@$CLAUDE" "@openai/codex@$CODEX"
+          echo "$RUNNER_TEMP/clients/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Versions under test
+        run: |
+          {
+            echo "### Clients under test"
+            echo "- Claude Code $(claude --version)"
+            echo "- Codex $(codex --version)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Build the server and fetch the models
+        run: |
+          cargo build --release --locked -p tokenveil
+          bash tools/models/fetch.sh "$RUNNER_TEMP/models"
+      - name: Clients through the gateway
+        env:
+          TV_SERVER: ${{ github.workspace }}/target/release/tokenveil
+          TV_MODELS: ${{ runner.temp }}/models
+          TV_OUT: ${{ runner.temp }}/captures
+        run: |
+          mkdir -p "$TV_OUT"
+          # The native Codex program is in a sibling package of the one on the PATH.
+          codex_program=$(find "$RUNNER_TEMP/clients/node_modules/@openai" -path '*/bin/codex' -type f -size +1M | head -n 1)
+          TV_CODEX=$(dirname "$(dirname "$codex_program")")
+          export TV_CODEX
+          clients/e2e/run.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: client-captures-${{ matrix.claude }}
+          path: ${{ runner.temp }}/captures
+          retention-days: 14
+          if-no-files-found: ignore
+
+  corpus:
+    name: Detection corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build the measuring program and fetch the models
+        run: |
+          cargo build --release --locked -p tv-engine --example detect
+          bash tools/models/fetch.sh "$RUNNER_TEMP/models"
+      - name: Leaks and wrong masking against the ceilings
+        env:
+          TV_MODELS: ${{ runner.temp }}/models
+          REPORT: ${{ runner.temp }}/corpus.json
+        run: |
+          python3 -I tools/corpus/gate.py \
+            --detect target/release/examples/detect --models "$TV_MODELS" --report "$REPORT" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: corpus-report
+          path: ${{ runner.temp }}/corpus.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+  vulnerabilities:
+    name: Vulnerabilities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust advisories
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check advisories
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: npm advisories
+        working-directory: web
+        run: npm audit --audit-level=high --omit=dev
+
+  report:
+    name: One issue for the week
+    needs: [clients, corpus, vulnerabilities]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULTS: clients=${{ needs.clients.result }} corpus=${{ needs.corpus.result }} vulnerabilities=${{ needs.vulnerabilities.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          label=weekly-checks
+          gh label create "$label" --color B60205 --description "Failing weekly checks" 2>/dev/null || true
+          number=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [[ $RESULTS == *failure* ]]; then
+            body=$(printf 'The weekly checks failed on %s.\n\n`%s`\n\nRun: %s\n\nThis issue is updated by the next runs and closed when they pass.' \
+              "$(date -u +%F)" "$RESULTS" "$RUN_URL")
+            if [[ -n $number ]]; then
+              gh issue edit "$number" --body "$body"
+            else
+              gh issue create --label "$label" --title "Weekly checks are failing" --body "$body"
+            fi
+          elif [[ -n $number && $RESULTS != *cancelled* ]]; then
+            gh issue close "$number" --comment "The weekly checks pass again: $RUN_URL"
+          fi

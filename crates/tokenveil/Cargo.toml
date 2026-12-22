@@ -1,0 +1,50 @@
+[package]
+name = "tokenveil"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Single binary: serve, gateway, anonymize"
+
+[features]
+default = ["server"]
+# The company server. Without it, the program of one developer: the local
+# gateway and the connection of the coding agents, on any system.
+server = [
+    "dep:axum-server", "dep:flate2", "dep:ipnet", "dep:ring", "dep:rusqlite", "dep:serde", "dep:tar",
+    "dep:tempfile", "dep:thiserror", "dep:toml", "dep:tower-service", "dep:tv-providers", "dep:tv-server",
+]
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+axum-server = { version = "0.9", features = ["tls-rustls-no-provider"], optional = true }
+clap = { version = "4", features = ["derive"] }
+flate2 = { workspace = true, optional = true }
+ipnet = { workspace = true, optional = true }
+reqwest.workspace = true
+ring = { workspace = true, optional = true }
+rusqlite = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+serde_json.workspace = true
+rustls.workspace = true
+tar = { version = "0.4", default-features = false, optional = true }
+tempfile = { version = "3", optional = true }
+thiserror = { workspace = true, optional = true }
+tokio.workspace = true
+toml = { version = "1", default-features = false, features = ["parse", "serde"], optional = true }
+tower-service = { version = "0.3", optional = true }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tv-clients.workspace = true
+tv-core.workspace = true
+tv-engine.workspace = true
+tv-gateway.workspace = true
+tv-providers = { workspace = true, optional = true }
+tv-server = { workspace = true, optional = true }
+
+[dev-dependencies]
+futures-util.workspace = true
+
+[lints]
+workspace = true

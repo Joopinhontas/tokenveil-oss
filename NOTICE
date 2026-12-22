@@ -1,0 +1,48 @@
+TokenVeil
+Copyright 2026 Marc Bourrel / Joopin's Lab
+
+This product includes:
+
+- rampart, a language model by National Design Studio, under the
+  Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+  https://huggingface.co/nationaldesignstudio/rampart
+  Distributed without modification.
+
+- ner-multilingual, a language model by openmasq, under the Apache License 2.0.
+  https://huggingface.co/openmasq/ner-multilingual
+
+- eu-pii-anonimization-multilang-v3, a language model by bards.ai, under the
+  Apache License 2.0.
+  https://huggingface.co/bardsai/eu-pii-anonimization-multilang-v3
+
+- Lists of words counted in extracts of FineWeb and FineWeb-2 by Hugging Face,
+  under the Open Data Commons Attribution License (ODC-By) v1.0.
+  https://huggingface.co/datasets/HuggingFaceFW/fineweb
+  https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
+
+- Words and sites counted in the manuals, documents and packages of a Linux
+  machine (tools/models/technical/build.py): single words, no sentence of any
+  of them.
+- English words from SCOWL (Spell Checker Oriented Word Lists) by Kevin Atkinson,
+  with the notice in crates/tv-engine/src/words-en.LICENSE.
+  http://wordlist.sourceforge.net/
+
+- French surnames from the "Fichier des noms de famille" (1891 to 2000) by
+  INSEE, under the Licence Ouverte 2.0.
+  https://www.insee.fr/fr/statistiques/3536630
+
+- The Archivo and JetBrains Mono typefaces, under the SIL Open Font License 1.1.
+
+- ONNX Runtime by Microsoft, under the MIT licence.
+  https://github.com/microsoft/onnxruntime
+
+The texts of these last licences, and those of every library, are in
+THIRD_PARTY_LICENSES.txt, next to this file in the image and in the releases.
+
+Details, revisions and checksums: tools/models/THIRD_PARTY.md
+
+- Pyodide by the Pyodide contributors, under the Mozilla Public License 2.0,
+  distributed without modification. Its source code is at
+  https://github.com/pyodide/pyodide
+  It holds Python, under the Python Software Foundation License.
+  https://www.python.org

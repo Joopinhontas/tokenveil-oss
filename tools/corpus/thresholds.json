@@ -1,0 +1,6 @@
+{
+  "note": "Ceilings, in values, for tools/corpus/gate.py. Measured on 19 December 2026. Lower a ceiling when the engine gets better, never raise one to make a run pass.",
+  "tuned": { "leaked": 0, "over_redacted": 11, "broken_roundtrips": 0 },
+  "attacks": { "leaked": 10, "over_redacted": 24, "broken_roundtrips": 0 },
+  "heldout": { "leaked": 32, "over_redacted": 44, "broken_roundtrips": 0 }
+}

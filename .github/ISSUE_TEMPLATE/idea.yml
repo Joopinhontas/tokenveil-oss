@@ -1,0 +1,27 @@
+name: Idea
+description: A feature, a language, a kind of data to detect.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real data.** If your idea is about a kind of value to hide, give an invented example of its shape.
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The need first, then the way you imagine it.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Invented example
+      render: text
+  - type: checkboxes
+    id: fictitious
+    attributes:
+      label: Check
+      options:
+        - label: Nothing above holds real data.
+          required: true

@@ -1,0 +1,40 @@
+# Coding agents in a container whose only way out is the TokenVeil server.
+#
+#   TOKENVEIL_HOST=tokenveil.example.com docker compose run agent
+#
+# `inside` has no route to the outside. `door` is the only container on both networks, and forwards
+# bytes to one address: TLS stays end to end between the client and TokenVeil.
+
+services:
+  agent:
+    build: .
+    working_dir: /work
+    volumes:
+      - ${PROJECT:-.}:/work
+      - home:/home/node
+    networks: [inside]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [door]
+    stdin_open: true
+    tty: true
+
+  door:
+    image: alpine/socat:1.8.0.3
+    command: TCP-LISTEN:443,fork,reuseaddr TCP:${TOKENVEIL_HOST:?set TOKENVEIL_HOST}:443
+    networks:
+      outside:
+      inside:
+        aliases: ["${TOKENVEIL_HOST}"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+
+networks:
+  inside:
+    internal: true
+  outside:
+
+volumes:
+  home:

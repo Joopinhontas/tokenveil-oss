@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 7acbf7d091c255ecc905b995309047d4752f20c1e205011d8fc55a945ed9e617 # shrinks to history = [[Piece { text: "10", raw: [(Index(0), Index(6148914691236517206), 1, 1), (Index(12297829382473034411), Index(0), 0, 0)], origin: External }], [Piece { text: "<<<<<<<<A_1>10", raw: [], origin: Model }]]

@@ -1,0 +1,50 @@
+name: Leak or wrong masking
+description: A sensitive value was not hidden, or a harmless text was hidden.
+labels: ["detection"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real data**: no real name, number, key, address or company text. Invent an example of the same shape. If you cannot, do not open an issue: use the private report of the Security tab.
+
+        A real value that reached the AI provider in clear is a security problem: read SECURITY.md first and prefer the private report.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - A sensitive value was left readable (leak)
+        - A harmless text was hidden (wrong masking)
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Invented example
+      description: The smallest text that shows it, with made-up values.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: The value concerned
+      description: Which part of the example should (or should not) be hidden.
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language and kind of text
+      description: For example French e-mail, English log, JSON, source code.
+  - type: input
+    id: version
+    attributes:
+      label: TokenVeil version
+  - type: checkboxes
+    id: fictitious
+    attributes:
+      label: Check
+      options:
+        - label: Everything above is invented. It holds no real data.
+          required: true

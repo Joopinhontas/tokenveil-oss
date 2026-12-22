@@ -1,0 +1,279 @@
+Agent
+AskUserQuestion
+Bash
+BashOutput
+Edit
+EnterPlanMode
+EnterWorktree
+ExitPlanMode
+Glob
+Grep
+KillShell
+ListMcpResourcesTool
+Monitor
+MultiEdit
+NotebookEdit
+ReadMcpResourceTool
+ScheduleWakeup
+SendMessage
+SlashCommand
+TaskStop
+TodoWrite
+ToolSearch
+WebFetch
+WebSearch
+apply_patch
+exec_command
+shell_command
+write_stdin
+update_plan
+view_image
+request_user_input
+list_mcp_resource_templates
+str_replace_based_edit_tool
+text_editor_20250728
+bash_20250124
+computer_20251124
+code_execution_20250825
+web_search_20250305
+web_fetch_20250910
+memory_20250818
+mcp__github__create_pull_request
+mcp__github__list_code_scanning_alerts
+mcp__github__get_dependabot_alert
+mcp__github__search_repositories
+mcp__gitlab__create_merge_request
+mcp__forgejo__list_org_repos
+mcp__gitea__get_file_content
+mcp__playwright__browser_navigate
+mcp__playwright__browser_take_screenshot
+mcp__puppeteer__puppeteer_evaluate
+mcp__chrome-devtools__list_console_messages
+mcp__plugin_ecc_chrome-devtools__lighthouse_audit
+mcp__plugin_ecc_chrome-devtools__take_heapsnapshot
+mcp__context7__resolve-library-id
+mcp__context7__query-docs
+mcp__serena__find_referencing_symbols
+mcp__serena__get_symbols_overview
+mcp__sequential-thinking__sequentialthinking
+mcp__deepwiki__ask_question
+mcp__exa__web_search_exa
+mcp__exa__get_code_context_exa
+mcp__firecrawl__firecrawl_scrape
+mcp__tavily__tavily_extract
+mcp__brave-search__brave_web_search
+mcp__perplexity__perplexity_ask
+mcp__notion__API-post-search
+mcp__claude_ai_Notion__notion-create-pages
+mcp__claude_ai_Notion__notion-query-data-sources
+mcp__claude_ai_Gmail__search_threads
+mcp__claude_ai_Gmail__unmark_thread_spam
+mcp__claude_ai_Google_Calendar__suggest_time
+mcp__claude_ai_Google_Drive__download_file_content
+mcp__claude_ai_Dougs__list-operations
+mcp__claude_ai_Dougs__create-kilometric-indemnity-operation
+mcp__claude_ai_Qonto__list_supplier_invoices
+mcp__claude_ai_Qonto__get_qonto_public_pricing
+mcp__claude_ai_Higgsfield__soul_train_wizard
+mcp__claude_ai_Higgsfield__reframe
+mcp__claude_ai_Higgsfield__scene_builder_3d_get_glb
+mcp__claude_ai_Apify__call-actor
+mcp__claude_ai_Apify__get-dataset-items
+mcp__claude_ai_Claude_Docs__batch
+mcp__claude-vscode__getDiagnostics
+mcp__claude-artifacts__unpin_artifact
+mcp__plugin_aseprite_aseprite__draw
+mcp__plugin_aseprite_aseprite__tileset
+mcp__plugin_claude-mem_mcp-search__smart_outline
+mcp__plugin_claude-mem_mcp-search__reprime_corpus
+mcp__astryx__list_components
+mcp__linear__create_issue
+mcp__linear-server__list_issue_statuses
+mcp__atlassian__searchJiraIssuesUsingJql
+mcp__atlassian__getConfluencePage
+mcp__jira__jira_transition_issue
+mcp__asana__asana_get_tasks
+mcp__monday__create_item
+mcp__clickup__clickup_get_workspace_hierarchy
+mcp__trello__get_cards_by_list_id
+mcp__todoist__find-tasks-by-date
+mcp__slack__slack_post_message
+mcp__slack__conversations_unreads
+mcp__discord__discord_read_messages
+mcp__whatsapp__list_chats
+mcp__telegram__send_message
+mcp__zapier__google_sheets_lookup_row
+mcp__n8n__n8n_trigger_webhook_workflow
+mcp__figma__get_design_context
+mcp__figma-dev-mode__get_variable_defs
+mcp__framer__getSelectedNodesXml
+mcp__canva__generate-design
+mcp__magic__21st_magic_component_builder
+mcp__shadcn__search_items_in_registries
+mcp__sentry__search_issue_events
+mcp__datadog__get_rum_events
+mcp__grafana__query_loki_logs
+mcp__grafana__query_prometheus
+mcp__honeycomb__run_bubbleup
+mcp__posthog__insight-create-from-query
+mcp__axiom__queryApl
+mcp__supabase__apply_migration
+mcp__supabase__get_advisors
+mcp__neon__prepare_database_migration
+mcp__planetscale__execute_read_query
+mcp__turso__list_databases
+mcp__postgres__query
+mcp__redis__hgetall
+mcp__mongodb__aggregate
+mcp__clickhouse__run_select_query
+mcp__snowflake__cortex_analyst
+mcp__bigquery__list_dataset_ids
+mcp__duckdb__query
+mcp__qdrant__qdrant-find
+mcp__pinecone__describe-index-stats
+mcp__chroma__chroma_query_documents
+mcp__vercel__get_deployment_build_logs
+mcp__netlify__netlify-deploy-services-reader
+mcp__cloudflare__workers_get_worker_code
+mcp__cloudflare__hyperdrive_configs_list
+mcp__railway__list_services
+mcp__render__list_postgres_instances
+mcp__flyio__fly-machine-cordon
+mcp__heroku__ps_scale
+mcp__aws-knowledge__aws___read_documentation
+mcp__azure__azmcp_storage_blob_container_get
+mcp__kubernetes__kubectl_rollout
+mcp__terraform__get_provider_details
+mcp__docker__list_containers
+mcp__portainer__updateStackEnvironments
+mcp__homeassistant__ha_call_service
+mcp__stripe__create_payment_link
+mcp__stripe__list_disputes
+mcp__paypal__create_invoice
+mcp__shopify__introspect_graphql_schema
+mcp__hubspot__hubspot-batch-read-objects
+mcp__salesforce__run_soql_query
+mcp__intercom__search_conversations
+mcp__zendesk__get_ticket_comments
+mcp__airtable__list_records
+mcp__obsidian__patch_vault_file
+mcp__zotero__zotero_item_metadata
+mcp__arxiv__download_paper
+mcp__huggingface__hf_doc_search
+mcp__replicate__create_predictions
+mcp__elevenlabs__text_to_speech
+mcp__spotify__SpotifyPlayback
+mcp__youtube__get_transcript
+mcp__blender__execute_blender_code
+mcp__godot__get_debug_output
+mcp__unityMCP__manage_gameobject
+mcp__ghidra__decompile_function
+mcp__burp__get_proxy_http_history
+mcp__semgrep__semgrep_scan
+mcp__snyk__snyk_code_scan
+mcp__sonarqube__search_sonar_issues_in_projects
+mcp__xcodebuildmcp__build_sim
+mcp__mobile-mcp__mobile_swipe_on_screen
+mcp__nx-mcp__nx_visualize_graph
+mcp__taskmaster-ai__parse_prd
+mcp__codex__codex-reply
+mcp__zen__precommit
+mcp__basic-memory__build_context
+subagent_type
+run_in_background
+dangerouslyDisableSandbox
+file_path
+old_string
+new_string
+replace_all
+output_mode
+head_limit
+activeForm
+multiSelect
+notebook_path
+cell_id
+allowed_domains
+blocked_domains
+isolation
+justification
+sandbox_permissions
+prefix_rule
+yield_time_ms
+max_output_tokens
+workdir
+reasoning_effort
+parallel_tool_calls
+prompt_cache_key
+cache_control
+budget_tokens
+tool_choice
+anthropic_version
+x-api-key
+libraryId
+owner
+repo
+pullNumber
+perPage
+startCursor
+cloudId
+effort: xhigh
+effort: max
+effort: medium
+reasoning_effort: minimal
+effort: xlow
+type: adaptive
+type: ephemeral
+ttl: 1h
+role: developer
+service_tier: standard_only
+service_tier: flex
+verbosity: low
+format: json_schema
+truncation: auto
+speed: fast
+anthropic-beta: interleaved-thinking-2025-05-14
+anthropic-beta: fine-grained-tool-streaming-2025-05-14
+anthropic-beta: context-management-2025-06-27
+anthropic-beta: claude-code-20250219
+anthropic-beta: oauth-2025-04-20
+anthropic-beta: prompt-caching-scope-2026-01-05
+model: claude-opus-5-5
+model: claude-sonnet-5-5
+model: claude-fable-5-2
+model: claude-haiku-4-5-20251001
+model: claude-opus-4-1-20250805
+model: gpt-5.2-codex
+model: gpt-5.1-codex-mini
+model: gpt-4o-mini-2024-07-18
+model: o4-mini-deep-research
+model: gemini-3-pro-preview
+model: gemini-2.5-flash-lite
+model: mistral-large-2411
+model: devstral-small-2507
+model: codestral-latest
+model: magistral-medium-2509
+model: pixtral-12b-2409
+model: ministral-8b-latest
+model: deepseek-r1-distill-llama-70b
+model: deepseek-chat
+model: qwen3-coder-480b-a35b-instruct
+model: qwq-32b
+model: kimi-k2-instruct
+model: glm-4.6
+model: minimax-m2
+model: grok-code-fast-1
+model: llama-4-maverick-17b-128e-instruct
+model: mixtral-8x7b-instruct-v0.1
+model: nous-hermes-2-mixtral-8x7b-dpo
+model: gemma-3-27b-it
+model: phi-4-mini-instruct
+model: starcoder2-15b
+model: command-r-plus-08-2024
+model: jamba-1.5-large
+model: nova-premier-v1
+model: text-embedding-3-large
+model: voyage-code-3
+model: whisper-large-v3-turbo
+model: anthropic.claude-sonnet-4-5-20250929-v1:0
+model: us.anthropic.claude-opus-4-1-20250805-v1:0
+model: openrouter/auto

@@ -1,0 +1,37 @@
+name: Bug
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real data**: no conversation, key, token, address or log line that holds real values. Invent them or remove them.
+
+        A hidden value that reached the AI provider is a different matter: use the "Leak or wrong masking" form. A security problem goes to the private report of the Security tab.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: With invented data only.
+  - type: input
+    id: version
+    attributes:
+      label: TokenVeil version
+  - type: input
+    id: platform
+    attributes:
+      label: How it runs
+      description: Docker or binary, operating system, browser if it is about the web interface.
+  - type: checkboxes
+    id: fictitious
+    attributes:
+      label: Check
+      options:
+        - label: Nothing above holds real data.
+          required: true

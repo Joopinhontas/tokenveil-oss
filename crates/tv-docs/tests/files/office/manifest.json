@@ -1,0 +1,214 @@
+{
+ "01-entetes-notes-commentaires.docx": {
+  "body": "Aline Aubrac",
+  "header Standard": "Basile Bertonnel",
+  "footer Standard": "Carole Castagnède",
+  "header First Page": "Damien Delvaux",
+  "footer First Page": "Elsa Estrade",
+  "Footnote": "Fabien Fauvergne",
+  "Endnote": "Gaëlle Garrigou",
+  "second page": "Hector Hennebique",
+  "comment author": "Irène Izoard",
+  "comment": "Joël Jaubertie"
+ },
+ "03-entetes.pdf": {
+  "body": "Aline Aubrac",
+  "header Standard": "Basile Bertonnel",
+  "footer Standard": "Carole Castagnède",
+  "header First Page": "Damien Delvaux",
+  "footer First Page": "Elsa Estrade",
+  "Footnote": "Fabien Fauvergne",
+  "Endnote": "Gaëlle Garrigou",
+  "second page": "Hector Hennebique"
+ },
+ "04-commentaires.pdf": {
+  "body": "Aline Aubrac",
+  "header Standard": "Basile Bertonnel",
+  "footer Standard": "Carole Castagnède",
+  "header First Page": "Damien Delvaux",
+  "footer First Page": "Elsa Estrade",
+  "Footnote": "Fabien Fauvergne",
+  "Endnote": "Gaëlle Garrigou",
+  "second page": "Hector Hennebique",
+  "comment": "Joël Jaubertie"
+ },
+ "05-suivi-des-modifications.docx": {
+  "kept": "Karine Kervadec",
+  "deleted": "Loïc Larronde",
+  "deleted paragraph": "Manon Mouysset",
+  "inserted": "Noé Nogaret"
+ },
+ "06-zones-de-texte.docx": {
+  "body": "Odile Orsival",
+  "frame": "Pascal Peyrolles",
+  "frame title": "Quentin Quintard",
+  "frame description": "Rachel Roumégas",
+  "RectangleShape": "Serge Sauveterre",
+  "EllipseShape": "Tania Tournemire",
+  "TextShape": "Ulysse Uzerche",
+  "group 0": "Valérie Vaubourg",
+  "group 1": "Walter Wattrelos",
+  "picture description": "Xavier Ygrande"
+ },
+ "07-zones-de-texte.pdf": {
+  "body": "Odile Orsival",
+  "frame": "Pascal Peyrolles",
+  "RectangleShape": "Serge Sauveterre",
+  "EllipseShape": "Tania Tournemire",
+  "TextShape": "Ulysse Uzerche",
+  "group 0": "Valérie Vaubourg",
+  "group 1": "Walter Wattrelos"
+ },
+ "08-tableaux-et-mises-en-forme.docx": {
+  "cell": "Yasmine Zimmerlin",
+  "inner table": "Zacharie Aubrac",
+  "merged cell": "Aline Bertonnel",
+  "list 0": "Basile Castagnède",
+  "list 1": "Carole Delvaux",
+  "half bold": "Damien Estrade",
+  "no-break space": "Elsa Fauvergne",
+  "hidden text": "Fabien Garrigou",
+  "small caps": "Gaëlle Hennebique",
+  "section name": "Hector Izoard",
+  "section": "Irène Jaubertie",
+  "link": "Joël Kervadec",
+  "bookmark": "Karine Larronde",
+  "after a line break": "Loïc Mouysset"
+ },
+ "09-champs-et-proprietes.docx": {
+  "title": "Manon Nogaret",
+  "author": "Noé Orsival",
+  "subject": "Odile Peyrolles",
+  "keyword": "Pascal Quintard",
+  "summary": "Quentin Roumégas",
+  "custom property": "Rachel Sauveterre",
+  "input field": "Serge Tournemire",
+  "input hint": "Tania Uzerche",
+  "list item": "Ulysse Vaubourg",
+  "variable": "Valérie Wattrelos",
+  "index entry": "Walter Ygrande",
+  "heading": "Xavier Zimmerlin"
+ },
+ "10-classeur.xlsx": {
+  "cell": "Yasmine Aubrac",
+  "formula constant": "Zacharie Bertonnel",
+  "formula branch": "Aline Castagnède",
+  "rich text": "Basile Delvaux",
+  "second line": "Carole Estrade",
+  "note": "Damien Fauvergne",
+  "hidden row": "Elsa Garrigou",
+  "hidden column": "Fabien Hennebique",
+  "merged": "Gaëlle Izoard",
+  "list of choices": "Hector Jaubertie",
+  "input message": "Irène Kervadec",
+  "error message": "Joël Larronde",
+  "link text": "Karine Mouysset",
+  "link address": "Loïc Nogaret",
+  "shape": "Manon Orsival",
+  "page header": "Noé Peyrolles",
+  "page footer": "Odile Quintard",
+  "chart label": "Pascal Roumégas",
+  "chart title": "Quentin Sauveterre",
+  "hidden sheet": "Rachel Tournemire",
+  "sheet name": "Serge Uzerche",
+  "name of a range": "Tania Vaubourg",
+  "author": "Ulysse Wattrelos"
+ },
+ "11-classeur.pdf": {
+  "cell": "Yasmine Aubrac",
+  "formula constant": "Zacharie Bertonnel",
+  "rich text": "Basile Delvaux",
+  "second line": "Carole Estrade",
+  "merged": "Gaëlle Izoard",
+  "link text": "Karine Mouysset",
+  "shape": "Manon Orsival",
+  "page header": "Noé Peyrolles",
+  "page footer": "Odile Quintard",
+  "chart label": "Pascal Roumégas",
+  "chart title": "Quentin Sauveterre"
+ },
+ "12-export-windows.csv": {
+  "cell": "Yasmine Aubrac",
+  "formula constant": "Zacharie Bertonnel",
+  "rich text": "Basile Delvaux",
+  "second line": "Carole Estrade",
+  "hidden row": "Elsa Garrigou",
+  "hidden column": "Fabien Hennebique",
+  "merged": "Gaëlle Izoard",
+  "link text": "Karine Mouysset",
+  "chart label": "Pascal Roumégas"
+ },
+ "13-export-utf8.csv": {
+  "cell": "Yasmine Aubrac",
+  "formula constant": "Zacharie Bertonnel",
+  "rich text": "Basile Delvaux",
+  "second line": "Carole Estrade",
+  "hidden row": "Elsa Garrigou",
+  "hidden column": "Fabien Hennebique",
+  "merged": "Gaëlle Izoard",
+  "link text": "Karine Mouysset",
+  "chart label": "Pascal Roumégas"
+ },
+ "14-presentation.pptx": {
+  "title": "Valérie Ygrande",
+  "subtitle": "Walter Zimmerlin",
+  "text box": "Xavier Aubrac",
+  "shape": "Yasmine Bertonnel",
+  "speaker note": "Zacharie Castagnède",
+  "footer": "Aline Delvaux",
+  "hidden slide": "Basile Estrade",
+  "table": "Carole Fauvergne",
+  "group 0": "Damien Garrigou",
+  "group 1": "Elsa Hennebique",
+  "picture description": "Fabien Izoard",
+  "master": "Gaëlle Jaubertie",
+  "slide name": "Hector Kervadec",
+  "property title": "Irène Larronde"
+ },
+ "15-presentation.pdf": {
+  "title": "Valérie Ygrande",
+  "subtitle": "Walter Zimmerlin",
+  "text box": "Xavier Aubrac",
+  "shape": "Yasmine Bertonnel",
+  "footer": "Aline Delvaux",
+  "table": "Carole Fauvergne",
+  "group 0": "Damien Garrigou",
+  "group 1": "Elsa Hennebique",
+  "master": "Gaëlle Jaubertie"
+ },
+ "16-lettre-en-colonnes.pdf": {
+  "column 0": "Joël Mouysset",
+  "column 1": "Karine Nogaret",
+  "column 2": "Loïc Orsival",
+  "column 3": "Manon Peyrolles",
+  "column 4": "Noé Quintard",
+  "column 5": "Odile Roumégas",
+  "column 6": "Pascal Sauveterre",
+  "column 7": "Quentin Tournemire",
+  "column 8": "Rachel Uzerche",
+  "column 9": "Serge Vaubourg",
+  "column 10": "Tania Wattrelos",
+  "column 11": "Ulysse Ygrande"
+ },
+ "17-formulaire.pdf": {
+  "body": "Valérie Zimmerlin",
+  "field value": "Walter Aubrac",
+  "list item": "Xavier Bertonnel",
+  "check box label": "Yasmine Castagnède"
+ },
+ "18-formulaire.docx": {
+  "body": "Valérie Zimmerlin",
+  "field value": "Walter Aubrac",
+  "list item": "Xavier Bertonnel",
+  "check box label": "Yasmine Castagnède"
+ },
+ "19-contrat-repris.docx": {
+  "Zoé Lebrun": "Zoé Lebrun"
+ },
+ "20-clients-repris.xlsx": {
+  "Zoé Lebrun": "Zoé Lebrun"
+ },
+ "21-reunion-reprise.pptx": {
+  "Zoé Lebrun": "Zoé Lebrun"
+ }
+}

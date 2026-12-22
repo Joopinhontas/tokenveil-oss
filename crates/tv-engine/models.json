@@ -1,0 +1,57 @@
+{
+  "models": [
+    {
+      "name": "openmasq",
+      "source": "https://huggingface.co/openmasq/ner-multilingual",
+      "revision": "8cf72739a75da1de5680ea6c30c381660e740303",
+      "licence": "Apache-2.0",
+      "levels": ["light", "default", "maximum"],
+      "threshold": 0.8,
+      "labels": {
+        "PERSON": ["PER"],
+        "ORGANIZATION": ["ORG"],
+        "LOCATION": ["LOC"]
+      },
+      "files": {
+        "model.onnx": { "path": "onnx/model_quantized.onnx", "sha256": "7470819a0961b246614ceedd940934b8d8ae7c39070cb15508883fe0e6f93012" },
+        "tokenizer.json": { "path": "tokenizer.json", "sha256": "01c1e79cf5f607729b4e64af721b961d41981c77c91849a9fd4f7262b4cc9437" },
+        "config.json": { "path": "config.json", "sha256": "b942516293db81db39bc12b734888dc5e7a7e38c2f5f6f7ecacb337fd716c4c3" }
+      }
+    },
+    {
+      "name": "rampart",
+      "source": "https://huggingface.co/nationaldesignstudio/rampart",
+      "revision": "b1993e4e68b082835b80ffc65acc03325ea2e501",
+      "licence": "CC-BY-4.0",
+      "levels": ["light", "default", "maximum"],
+      "threshold": 0.8,
+      "labels": {
+        "PERSON": ["GIVEN_NAME", "SURNAME"],
+        "LOCATION": ["BUILDING_NUMBER", "STREET_NAME", "SECONDARY_ADDRESS", "CITY", "STATE"]
+      },
+      "files": {
+        "model.onnx": { "path": "onnx/model_q4.onnx", "sha256": "9f27d24949b0581701071ea5ef522d77ccd3f50c525cc91eac4d265b0fc2afe5" },
+        "tokenizer.json": { "path": "tokenizer.json", "sha256": "98ade711428b42a1b5343c403a73344535e92de8e19359cdb567ef34da210259" },
+        "config.json": { "path": "config.json", "sha256": "003b84bbcd489f5e782fe5cad8f3249c3653ec880089abb1ccc398a0d895e3e6" }
+      }
+    },
+    {
+      "name": "bardsai",
+      "source": "https://huggingface.co/bardsai/eu-pii-anonimization-multilang-v3",
+      "revision": "091984b5fbce4c161abc4776ed0f4e3206e1b374",
+      "licence": "Apache-2.0",
+      "levels": ["default", "maximum"],
+      "threshold": 0.8,
+      "labels": {
+        "PERSON": ["PERSON_NAME", "PERSON_ALIAS"],
+        "ORGANIZATION": ["ORGANIZATION_NAME", "PROPER_NAME"],
+        "LOCATION": ["POSTAL_ADDRESS", "LOCATION"]
+      },
+      "files": {
+        "model.onnx": { "path": "onnx/model_quantized.onnx", "sha256": "762c851fd948915cc40c5b226f0c8d19dd3a48064a171368fbc56ba97a8d1ce5" },
+        "tokenizer.json": { "path": "tokenizer.json", "sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f" },
+        "config.json": { "path": "config.json", "sha256": "9f34718817db63125b1dcd85b0b6923381ea7c443802675e81dd163d1f12b06c" }
+      }
+    }
+  ]
+}

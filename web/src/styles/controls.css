@@ -1,0 +1,266 @@
+/* Small shared classes for native controls. Everything bigger is a component. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control);
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-field);
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 560;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  /* Not the background: the text changes at once when a button becomes
+     active again, and was unreadable while the background faded in. */
+  transition: transform var(--fast) var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: var(--sunk);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink-3);
+}
+.btn-main {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn-main:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 86%, var(--sheet));
+}
+.btn-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+.btn-quiet:hover:not(:disabled) {
+  background: var(--hover);
+}
+.btn-danger {
+  border-color: var(--bare);
+  background: transparent;
+  color: var(--bare);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--bare-soft);
+}
+.btn-small {
+  min-height: calc(var(--control) - 6px);
+  padding: 0 10px;
+  font-size: var(--text-s);
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--r-field);
+  color: var(--ink-2);
+  transition: background-color var(--fast);
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+.icon-btn:disabled {
+  color: var(--ink-3);
+  opacity: 0.6;
+}
+.input {
+  width: 100%;
+  min-height: calc(var(--control) + 2px);
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-field);
+  background: var(--raised);
+  color: var(--ink);
+}
+textarea.input {
+  line-height: 1.55;
+  resize: vertical;
+}
+select.input {
+  padding-right: 32px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--ink-2) 50%);
+  background-position:
+    right 17px center,
+    right 12px center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+}
+.input:focus-visible {
+  border-color: var(--ink);
+  outline-offset: 0;
+  outline-width: 1.5px;
+}
+.input[aria-invalid="true"] {
+  border-color: var(--bare);
+}
+.input:disabled,
+.input:read-only:not(select) {
+  background: var(--sunk);
+  color: var(--ink-2);
+}
+/* iOS zooms into fields under 16px. */
+@media (pointer: coarse) {
+  .input {
+    font-size: 1rem;
+  }
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 1.5px 0 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.hint {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.tint {
+  background: var(--veil);
+  -webkit-mask: url("../assets/tint.svg") 0 0 / 44px 28px;
+  mask: url("../assets/tint.svg") 0 0 / 44px 28px;
+  opacity: var(--tint-alpha);
+  pointer-events: none;
+}
+/* Lines of a list: no cards, one separator. */
+.lines {
+  border-top: 1px solid var(--line);
+}
+.lines > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lines .grow {
+  flex: 1;
+  min-width: 0;
+}
+/* The whole height of a line answers to a finger, not only the 20 pixels of its text. */
+@media (pointer: coarse) {
+  .lines :is(a.grow, .name:is(a, button)),
+  summary {
+    position: relative;
+  }
+  .lines .name:is(a, button) {
+    display: inline-block;
+  }
+  .lines :is(a.grow, .name:is(a, button))::after,
+  summary::after {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+  }
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-small);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-s);
+}
+.table th {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--edge);
+  color: var(--ink-2);
+  font-weight: 560;
+  text-align: left;
+  white-space: nowrap;
+}
+.table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.table .end {
+  text-align: right;
+}
+/* Without enough width, a row becomes a block: nothing hides behind a sideways scroll. */
+.table-wrap:has(> .stacks) {
+  container-type: inline-size;
+}
+@container (max-width: 640px) {
+  .table.stacks,
+  .table.stacks tbody {
+    display: block;
+  }
+  .table.stacks thead {
+    display: none;
+  }
+  .table.stacks tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .table.stacks tr:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .table.stacks td {
+    padding: 0;
+    border: 0;
+  }
+  .table.stacks .first {
+    order: -1;
+  }
+  .table.stacks .when {
+    order: 1;
+    margin-left: auto;
+    color: var(--ink-3);
+  }
+  .table.stacks .full {
+    order: 2;
+    flex-basis: 100%;
+  }
+  .table.stacks :is(.redundant, .full:empty) {
+    display: none;
+  }
+}

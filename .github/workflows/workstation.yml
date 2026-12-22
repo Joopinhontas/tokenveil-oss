@@ -1,0 +1,75 @@
+# Program of a developer who has no company server: the local gateway and the
+# connection of Claude Code and Codex, on macOS, Windows and Linux. An employee
+# does not need it: the page of the server gives him a command to paste.
+# The archives stay in this run. Nothing here publishes them.
+name: workstation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master, main]
+    paths: ["clients/setup/**", "crates/tokenveil/**", ".github/workflows/workstation.yml"]
+
+permissions: {}
+
+concurrency:
+  group: workstation-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The same toolchain as the Dockerfile.
+  RUST_TOOLCHAIN: "1.100"
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  build:
+    name: Build for ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # There is no ready made detection runtime for Macs with an Intel processor.
+          - { name: macos-aarch64, runner: macos-15 }
+          - { name: windows-x86_64, runner: windows-2025 }
+          - { name: linux-x86_64, runner: ubuntu-24.04 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - name: Tests of the connection
+        if: runner.os != 'Windows'
+        run: cargo test --locked -p tv-clients
+      - name: Scripts that the server gives to the employees
+        if: runner.os == 'Windows'
+        run: clients/setup/tests/windows.sh here
+      - name: Build
+        run: cargo build --release --locked -p tokenveil --no-default-features
+      - name: The program starts
+        run: |
+          target/release/tokenveil --version
+          target/release/tokenveil status
+      - name: Archive
+        env:
+          NAME: tokenveil-workstation-${{ matrix.name }}
+        run: |
+          mkdir "$NAME"
+          cp "target/release/tokenveil$([[ $RUNNER_OS == Windows ]] && echo .exe)" LICENSE NOTICE tools/models/THIRD_PARTY.md "$NAME/"
+          tar -czf "$NAME.tar.gz" "$NAME"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workstation-${{ matrix.name }}
+          path: tokenveil-workstation-*.tar.gz
+          if-no-files-found: error
+          retention-days: 7

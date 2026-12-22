@@ -1,15 +1,26 @@
+# TokenVeil: docker compose up -d, then open http://<this machine>:8500
+# and enter the setup code shown by: docker compose logs tokenveil
 services:
   tokenveil:
-    build: .
-    container_name: tokenveil
+    image: ghcr.io/joopinhontas/tokenveil:latest
     restart: unless-stopped
-    env_file:
-      - .env
-    ports:
-      - "${ANON_PORT:-8500}:8500"
-    volumes:
-      # tout l'état qui doit survivre à un rebuild/update : base SQLite
-      # (conversations, mapping chiffré), comptes Claude/Gemini liés par
-      # utilisateur. Sans ce volume, un `docker compose up --build` efface
-      # tout — c'est le seul répertoire à sauvegarder côté client.
-      - ./data:/app/data
+    ports: ["8500:8500"]
+    volumes: ["data:/data"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Optional automatic certificate, on a machine reachable from the Internet:
+  # TOKENVEIL_DOMAIN=ai.example.com docker compose --profile https up -d
+  https:
+    profiles: [https]
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from "${TOKENVEIL_DOMAIN:-localhost}" --to tokenveil:8500
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data"]
+
+volumes:
+  data:
+  certificates:

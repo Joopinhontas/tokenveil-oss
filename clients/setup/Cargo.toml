@@ -1,0 +1,26 @@
+[package]
+name = "tv-clients"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+publish = false
+description = "Connects Claude Code and Codex to a TokenVeil gateway, and puts everything back"
+
+[dependencies]
+jsonc-parser = { version = "0.34", features = ["cst", "serde_json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+toml_edit = "0.25"
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"

@@ -1,0 +1,41 @@
+# cargo deny check: licences, security advisories and origin of dependencies.
+[graph]
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
+all-features = true
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+private = { ignore = true }
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+# TLS goes through rustls with ring only: docs/CONTRACTS.md. The build script of
+# ort-sys downloads ONNX Runtime with ureq, whose rustls uses aws-lc-rs. Build
+# tools and program share one graph here, so this only checks that nothing but
+# rustls uses it: tools/ci/program-dependencies.sh checks the program itself.
+deny = [
+    { crate = "aws-lc-rs", wrappers = ["rustls", "rustls-webpki"] },
+    "openssl",
+    "openssl-sys",
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

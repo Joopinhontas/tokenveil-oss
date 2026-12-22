@@ -1,0 +1,21 @@
+[package]
+name = "tv-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Shared contract: detection spans, reversible sessions, streaming restoration"
+
+[dependencies]
+aho-corasick.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
+regex.workspace = true
+
+[lints]
+workspace = true

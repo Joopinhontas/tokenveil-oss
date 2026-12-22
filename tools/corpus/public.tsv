@@ -1,0 +1,123 @@
+# Public texts of tools/corpus/public.py: part, kind, language, licence, path.
+# Licences as the package declares them. The texts are not in this repository.
+read	code	en	Apache-2.0 OR MIT	~/.cargo/registry/src/*/indexmap-2.15.0/src/map/entry.rs
+read	code	en	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	~/.cargo/registry/src/*/linux-raw-sys-0.12.1/src/x86/if_ether.rs
+read	code	en	BSD-3-Clause	web/node_modules/highlight.js/lib/languages/scheme.js
+read	code	en	BSD-3-clause~Google	/usr/lib/python3/dist-packages/gyp/MSVSNew.py
+read	code	en	Expat	/usr/lib/python3/dist-packages/pytz/__init__.py
+read	code	en	Expat	/usr/lib/python3/dist-packages/urllib3/fields.py
+read	code	en	MIT	/usr/lib/python3/dist-packages/yaml/parser.py
+read	code	en	MIT	web/node_modules/css-tree/lib/definition-syntax/parse.js
+read	code	en	MIT	web/node_modules/eslint/lib/rules/no-useless-computed-key.js
+read	code	en	MIT	web/node_modules/undici/lib/web/websocket/stream/websocketstream.js
+read	code	en	MIT	~/.cargo/registry/src/*/h2-0.4.21/src/proto/streams/prioritize.rs
+read	code	en	MIT	~/.cargo/registry/src/*/nix-0.32.0/src/pty.rs
+read	code	en	MIT OR Apache-2.0	~/.cargo/registry/src/*/camino-1.2.6/src/lib.rs
+read	code	en	Permission to use, copy, modify, and distribute this softwar	/usr/lib/python3.12/pstats.py
+read	code	en	Unlicense OR MIT	~/.cargo/registry/src/*/jiff-1.0.3/src/civil/date.rs
+read	config	en	see copyright	/usr/share/fontconfig/conf.avail/30-metric-aliases.conf
+read	crate	en	Apache-2.0 OR MIT	~/.cargo/registry/src/*/simd_cesu8-1.2.1/README.md
+read	crate	en	MIT	~/.cargo/registry/src/*/fancy-regex-0.16.2/README.md
+read	crate	en	MIT	~/.cargo/registry/src/*/hifijson-0.5.1/README.md
+read	crate	en	MIT OR Apache-2.0	~/.cargo/registry/src/*/petgraph-0.8.3/README.md
+read	crate	en	MIT OR Apache-2.0	~/.cargo/registry/src/*/serde_json-1.0.154/README.md
+read	doc	en	Expat	/usr/share/doc/node-jest-worker/README.md.gz
+read	doc	en	Expat	/usr/share/doc/node-levn/README.md.gz
+read	doc	en	Expat	/usr/share/doc/node-postcss-value-parser/README.md.gz
+read	doc	en	Expat	/usr/share/doc/node-require-directory/README.markdown.gz
+read	doc	en	Expat or Custom	/usr/share/doc/ruby-rubygems/README.md.gz
+read	doc	en	GNU Lesser	/usr/share/doc/m17n-db/README
+read	doc	en	GPL-2	/usr/share/doc/memtest86+/README.md.gz
+read	doc	en	GPL-2+	/usr/share/doc/htop/README.gz
+read	doc	en	LGPL-2+	/usr/share/doc/libnss-mdns/README.md.gz
+read	doc	fr	GNU Lesser	/usr/share/doc/brltty/French/BRLTTY-16.html
+read	doc	fr	GNU Lesser	/usr/share/doc/brltty/French/BRLTTY-2.html
+read	doc	fr	GPL-3+	/usr/share/help/fr/gnome-help/addremove-install-synaptic.page
+read	doc	fr	GPL-3+	/usr/share/help/fr/gnome-help/addremove-remove.page
+read	doc	fr	GPL-3+	/usr/share/help/fr/gnome-help/report-ubuntu-bug.page
+read	man	en	Apache-2.0	/usr/share/man/man7/provider-digest.7ssl.gz
+read	man	en	GPL-2	/usr/share/man/man8/tc-taprio.8.gz
+read	man	en	GPL-2+	/usr/share/man/man1/add-apt-repository.1.gz
+read	man	en	GPL-2+	/usr/share/man/man1/git-commit-graph.1.gz
+read	man	en	GPL-2+	/usr/share/man/man5/gitmodules.5.gz
+read	man	en	LGPL-2.1+	/usr/share/man/man1/nsenter.1.gz
+read	man	en	MIT	/usr/share/man/man1/infotopam.1.gz
+read	man	en	MIT	/usr/share/man/man1/pnmcrop.1.gz
+read	man	en	curl	/usr/share/man/man1/curl-config.1.gz
+read	man	fr	Apache-2.0-with-GPL2-LGPL2-Exception	/usr/share/man/fr/man1/cupstestppd.1.gz
+read	man	fr	BSD-3-clause	/usr/share/man/fr/man1/gpasswd.1.gz
+read	man	fr	BSD-3-clause	/usr/share/man/fr/man5/gshadow.5.gz
+read	man	fr	BSD-3-clause	/usr/share/man/fr/man5/shadow.5.gz
+read	man	fr	GPL-2+	/usr/share/man/fr/man1/dpkg-checkbuilddeps.1.gz
+read	man	fr	GPL-2+	/usr/share/man/fr/man1/dpkg-deb.1.gz
+read	man	fr	GPL-2+	/usr/share/man/fr/man1/dpkg-scansources.1.gz
+read	man	fr	GPL-2+	/usr/share/man/fr/man1/dpkg-shlibdeps.1.gz
+read	man	fr	GPL-2+	/usr/share/man/fr/man1/whatis.1.gz
+read	man	fr	GPL-2+	/usr/share/man/fr/man5/adduser.conf.5.gz
+read	man	fr	GPL-2+	/usr/share/man/fr/man8/mandb.8.gz
+read	npm	en	MIT	web/node_modules/@exodus/bytes/README.md
+read	npm	en	MIT	web/node_modules/@rolldown/pluginutils/README.md
+read	npm	en	MIT	web/node_modules/keyv/README.md
+read	npm	en	MIT	web/node_modules/postcss-load-config/README.md
+read	npm	en	MIT	web/node_modules/qified/README.md
+unread	code	en	Apache-2.0	web/node_modules/playwright/lib/transform/esmLoader.js
+unread	code	en	BSD-3-Clause	~/.cargo/registry/src/*/zstd-safe-8.4.0/src/tests.rs
+unread	code	en	BSD-3-Clause OR Apache-2.0	~/.cargo/registry/src/*/pic-scale-0.7.17/src/sse/vertical_u16_lb.rs
+unread	code	en	BSD-3-Clause OR Apache-2.0	~/.cargo/registry/src/*/pxfm-0.2.2/src/bessel/y1.rs
+unread	code	en	BSD-3-clause	/usr/lib/python3/dist-packages/setuptools/dist.py
+unread	code	en	GPL-2+	/usr/lib/python3/dist-packages/apt/auth.py
+unread	code	en	GPL-2+	/usr/lib/python3/dist-packages/jsonschema/_utils.py
+unread	code	en	GPL-3.0	/usr/lib/python3/dist-packages/uaclient/livepatch.py
+unread	code	en	MIT	/usr/lib/python3/dist-packages/yaml/resolver.py
+unread	code	en	MIT	web/node_modules/eslint-plugin-svelte/lib/rules/indent-helpers/offset-context.js
+unread	code	en	MIT	web/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
+unread	code	en	MIT	web/node_modules/optionator/lib/help.js
+unread	code	en	MIT OR Apache-2.0	~/.cargo/registry/src/*/anstyle-parse-1.0.1/src/state/codegen.rs
+unread	code	en	MIT OR Apache-2.0	~/.cargo/registry/src/*/windows-sys-0.101.0/src/Windows/Win32/Devices/PortableDevices/mod.rs
+unread	code	en	Unlicense OR MIT	~/.cargo/registry/src/*/jiff-core-1.0.2/src/util/mod.rs
+unread	config	en	GPL	/etc/fail2ban/action.d/nsupdate.conf
+unread	config	en	GPL-2+	/etc/speech-dispatcher/modules/dtk-generic.conf
+unread	config	en	see copyright	/etc/fonts/fonts.conf
+unread	crate	en	MIT	~/.cargo/registry/src/*/darling-0.20.11/README.md
+unread	crate	en	MIT	~/.cargo/registry/src/*/fern-0.7.1/README.md
+unread	crate	en	MIT	~/.cargo/registry/src/*/multer-3.1.0/README.md
+unread	crate	en	MIT OR Apache-2.0	~/.cargo/registry/src/*/dary_heap-0.3.9/README.md
+unread	crate	en	MIT/Apache-2.0	~/.cargo/registry/src/*/wiremock-0.6.5/README.md
+unread	doc	en	BSD-2-clause	/usr/share/doc/libjxr0t64/readme.txt.gz
+unread	doc	en	Expat	/usr/share/doc/node-envinfo/README.md.gz
+unread	doc	en	Expat	/usr/share/doc/node-schema-utils/README.md.gz
+unread	doc	en	Expat	/usr/share/doc/node-to-regex-range/README.md.gz
+unread	doc	en	Expat	/usr/share/doc/node-uuid/README.html
+unread	doc	en	GPL	/usr/share/doc/gcc-13-base/README.Debian.amd64.gz
+unread	doc	en	GPL-2+	/usr/share/doc/git/RelNotes/2.28.0.txt
+unread	doc	en	GPL-2+	/usr/share/doc/thin-provisioning-tools/README.md.gz
+unread	doc	en	Zlib	/usr/share/doc/zlib1g-dev/algorithm.txt.gz
+unread	doc	fr	GNU Lesser	/usr/share/doc/brltty/French/BRLTTY-6.html
+unread	doc	fr	GNU Lesser	/usr/share/doc/brltty/French/BRLTTY-8.html
+unread	doc	fr	GPL-3+	/usr/share/help/fr/gnome-help/addremove-install.page
+unread	doc	fr	GPL-3+	/usr/share/help/fr/gnome-help/addremove-sources.page
+unread	man	en	Apache-2.0	/usr/share/man/man1/openssl-rsautl.1ssl.gz
+unread	man	en	Apache-2.0	/usr/share/man/man7/EVP_CIPHER-CAMELLIA.7ssl.gz
+unread	man	en	GPL-2	/usr/share/man/man8/tc-actions.8.gz
+unread	man	en	GPL-2+	/usr/share/man/man1/localedef.1.gz
+unread	man	en	GPL-2+	/usr/share/man/man5/gitprotocol-capabilities.5.gz
+unread	man	en	ISC	/usr/share/man/man8/sudoreplay.8.gz
+unread	man	en	LGPL-2.1+	/usr/share/man/man8/mkswap.8.gz
+unread	man	en	MIT	/usr/share/man/man1/winicon.1.gz
+unread	man	en	MIT	/usr/share/man/man1/xbiff.1.gz
+unread	man	fr	BSD-3-clause	/usr/share/man/fr/man5/passwd.5.gz
+unread	man	fr	BSD-3-clause	/usr/share/man/fr/man8/groupadd.8.gz
+unread	man	fr	BSD-3-clause	/usr/share/man/fr/man8/lastlog.8.gz
+unread	man	fr	GPL	/usr/share/man/fr/man1/fakeroot-tcp.1.gz
+unread	man	fr	GPL-2+	/usr/share/man/fr/man1/apt-sortpkgs.1.gz
+unread	man	fr	GPL-2+	/usr/share/man/fr/man1/man-recode.1.gz
+unread	man	fr	GPL-2+	/usr/share/man/fr/man1/man.1.gz
+unread	man	fr	GPL-2+	/usr/share/man/fr/man1/sensible-editor.1.gz
+unread	man	fr	GPL-2+	/usr/share/man/fr/man1/update-alternatives.1.gz
+unread	man	fr	GPL-2+	/usr/share/man/fr/man5/deb-src-rules.5.gz
+unread	man	fr	GPL-2+	/usr/share/man/fr/man7/deb-version.7.gz
+unread	npm	en	BSD-3-Clause	web/node_modules/highlight.js/README.md
+unread	npm	en	MIT	web/node_modules/devalue/README.md
+unread	npm	en	MIT	web/node_modules/esrap/README.md
+unread	npm	en	MIT	web/node_modules/imurmurhash/README.md
+unread	npm	en	MIT	web/node_modules/magic-string/README.md

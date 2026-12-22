@@ -1,0 +1,28 @@
+{
+  "version": "314.0.8",
+  "license": "MPL-2.0, with the licences of Python (PSF-2.0) and of the libraries it holds",
+  "source": "https://registry.npmjs.org/pyodide/-/pyodide-314.0.8.tgz",
+  "sha256": "9a52704e0ae5b07aaacb8e4fed9f1658e8024694a078695ea45ac79dee4cefcb",
+  "files": {
+    "pyodide.mjs": {
+      "sha256": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70",
+      "media": "text/javascript"
+    },
+    "pyodide.asm.mjs": {
+      "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+      "media": "text/javascript"
+    },
+    "pyodide.asm.wasm": {
+      "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+      "media": "application/wasm"
+    },
+    "python_stdlib.zip": {
+      "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+      "media": "application/zip"
+    },
+    "pyodide-lock.json": {
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+      "media": "application/json"
+    }
+  }
+}

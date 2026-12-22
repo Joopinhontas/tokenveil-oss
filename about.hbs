@@ -1,0 +1,25 @@
+Licences of the Rust libraries inside TokenVeil
+===============================================
+
+TokenVeil itself is under the Apache License 2.0 (file LICENSE). The libraries
+below are linked into it, each under the licence shown. After them come the
+packages and fonts of the web application, then ONNX Runtime. The models and the
+word lists are in the file NOTICE.
+
+Summary
+-------
+{{#each overview}}
+{{count}} x {{{name}}}
+{{/each}}
+
+Libraries
+---------
+{{#each licenses}}
+
+{{{name}}}
+{{#each used_by}}
+- {{crate.name}} {{crate.version}}{{#if crate.repository}} ({{crate.repository}}){{/if}}
+{{/each}}
+
+{{{text}}}
+{{/each}}
