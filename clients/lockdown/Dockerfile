@@ -1,4 +1,4 @@
-FROM node:22-trixie-slim
+FROM node:25-trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git openssl ripgrep
 # The versions this repository is tested with.
 RUN npm install --global @anthropic-ai/claude-code@2.1.351 @openai/codex@0.142.0
