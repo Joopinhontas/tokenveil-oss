@@ -153,8 +153,9 @@ jobs:
           gh label create "$label" --color B60205 --description "Failing weekly checks" 2>/dev/null || true
           number=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
           if [[ $RESULTS == *failure* ]]; then
-            body=$(printf 'The weekly checks failed on %s.\n\n`%s`\n\nRun: %s\n\nThis issue is updated by the next runs and closed when they pass.' \
-              "$(date -u +%F)" "$RESULTS" "$RUN_URL")
+            tick='`'
+            body=$(printf 'The weekly checks failed on %s.\n\n%s\n\nRun: %s\n\nThis issue is updated by the next runs and closed when they pass.' \
+              "$(date -u +%F)" "$tick$RESULTS$tick" "$RUN_URL")
             if [[ -n $number ]]; then
               gh issue edit "$number" --body "$body"
             else
