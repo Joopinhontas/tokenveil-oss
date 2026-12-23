@@ -1,6 +1,6 @@
-# Weekly updates. A version must be a few days old before it is proposed.
-# Minor and patch updates come grouped; each major one comes alone, so that
-# one breaking change does not hold back the others.
+# Security updates only: a limit of 0 turns the version updates off, and leaves
+# on those that fix a known vulnerability. The other versions move by hand,
+# with the bench run before and after when they touch the detection.
 version: 2
 
 updates:
@@ -8,59 +8,16 @@ updates:
     directories: ["/", "/clients/e2e/gateway"]
     schedule:
       interval: weekly
-      day: monday
-    cooldown:
-      default-days: 7
-    groups:
-      cargo:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
 
   - package-ecosystem: npm
     directory: /web
     schedule:
       interval: weekly
-      day: monday
-    cooldown:
-      default-days: 7
-    ignore:
-      # svelte-check does not accept TypeScript 7 yet.
-      - dependency-name: typescript
-        versions: [">=7.0.0"]
-    groups:
-      npm:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: docker
-    directories: ["/", "/clients/e2e/image", "/clients/lockdown"]
-    schedule:
-      interval: weekly
-      day: monday
-    cooldown:
-      default-days: 7
-    ignore:
-      # Node moves from one LTS release to the next by hand: odd majors are
-      # never LTS.
-      - dependency-name: node
-        update-types: ["version-update:semver-major"]
-    groups:
-      docker:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
-      day: monday
-    cooldown:
-      default-days: 7
-    groups:
-      actions:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0

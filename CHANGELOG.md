@@ -7,7 +7,7 @@ All notable changes are written here. The format follows [Keep a Changelog](http
 ### Changed
 
 - Dependencies: argon2 0.6, chacha20poly1305 0.11, sha2 0.11, base64 0.23, tokenizers 0.23, fancy-regex 0.17 and criterion 0.8; in the web interface, vitest 5, jsdom 31 and Playwright 1.66. Passwords hashed and columns encrypted by 2.0.0 stay readable, and tests now hold a sample of each. Detection gives exactly the same result as before on the 400 texts of the blind set.
-- Dependabot proposes each major update on its own, keeps Node on LTS releases, and leaves TypeScript 7 aside until svelte-check accepts it.
+- Dependabot proposes security updates only. The other versions move by hand.
 
 ### Fixed
 
