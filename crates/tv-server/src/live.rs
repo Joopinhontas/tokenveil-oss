@@ -22,7 +22,7 @@ const STREAMS: usize = 1_000;
 const TYPING: Duration = Duration::from_secs(6);
 /// Above this many rooms, those that nobody uses are forgotten.
 const SWEEP_ABOVE: usize = 1_000;
-/// Time left to a reply that was just stopped to be stored.
+/// Time left to a reply that was stopped, or written whole, to be stored.
 const ENDING: Duration = Duration::from_secs(3);
 /// Time between a call that is stored and its place for reports.
 const OPENING: Duration = Duration::from_secs(1);
@@ -39,6 +39,8 @@ pub struct Running {
     /// What was asked of the tools, as the readers see it.
     pub steps: Arc<Vec<Value>>,
     stopped: bool,
+    /// Written whole, and about to be stored.
+    ending: bool,
     call: Option<Call>,
 }
 
@@ -183,6 +185,7 @@ impl Room {
                 text: String::new(),
                 steps: Arc::default(),
                 stopped: false,
+                ending: false,
                 call: None,
             });
             true
@@ -194,8 +197,8 @@ impl Room {
     }
 
     /// The place for a reply of `asker`. A reply that is about to end is
-    /// waited for: one that was stopped, or any in a private conversation,
-    /// where leaving the page is what stops it.
+    /// waited for: one that was stopped or written whole, or any in a private
+    /// conversation, where leaving the page is what stops it.
     pub async fn claim(self: &Arc<Self>, asker: &str, private: bool) -> ApiResult<Slot> {
         let busy = || {
             ApiError::conflict(
@@ -209,7 +212,7 @@ impl Room {
             if let Some(slot) = self.take(asker) {
                 return Ok(slot);
             }
-            let ends = |r: &Running| private || r.stopped;
+            let ends = |r: &Running| private || r.stopped || r.ending;
             if !now.borrow().running.as_ref().is_none_or(ends) {
                 return Err(busy());
             }
@@ -262,6 +265,13 @@ impl Slot {
             });
         });
         receiver
+    }
+
+    /// The reply is written whole. Followers may read it as soon as it is
+    /// stored, a moment before `done`: who answers it at once waits for that
+    /// moment instead of being refused.
+    pub fn ending(&self) {
+        self.change(|running| running.ending = true);
     }
 
     /// Waits until somebody stops the reply.
@@ -394,6 +404,23 @@ mod tests {
         slot.done();
         assert!(next.await.unwrap());
         assert!(room.claim("alice", false).await.is_ok(), "dropped, so free");
+    }
+
+    /// Its followers can read a stored reply just before its place is free.
+    #[tokio::test]
+    async fn who_answers_a_reply_that_is_being_stored_waits_for_its_end() {
+        let room = Live::default().room(1);
+        let slot = room.claim("alice", false).await.unwrap();
+        assert!(room.claim("bob", false).await.is_err(), "still written");
+        slot.ending();
+        let next = {
+            let room = Arc::clone(&room);
+            tokio::spawn(async move { room.claim("bob", false).await.is_ok() })
+        };
+        tokio::time::sleep(Duration::from_millis(20)).await;
+        assert!(!next.is_finished());
+        slot.done();
+        assert!(next.await.unwrap());
     }
 
     #[test]

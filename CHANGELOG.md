@@ -9,6 +9,10 @@ All notable changes are written here. The format follows [Keep a Changelog](http
 - Dependencies: argon2 0.6, chacha20poly1305 0.11, sha2 0.11, base64 0.23, tokenizers 0.23, fancy-regex 0.17 and criterion 0.8; in the web interface, vitest 5, jsdom 31 and Playwright 1.66. Passwords hashed and columns encrypted by 2.0.0 stay readable, and tests now hold a sample of each. Detection gives exactly the same result as before on the 400 texts of the blind set.
 - Dependabot proposes each major update on its own, keeps Node on LTS releases, and leaves TypeScript 7 aside until svelte-check accepts it.
 
+### Fixed
+
+- In a shared conversation, a message sent at the very moment a reply appears waits for the end of that reply instead of being refused with `reply_in_progress`.
+
 ## 2.0.0 (2026-12-22)
 
 TokenVeil 2 is a new program, written in Rust, that replaces the Python application of versions 0.x. It is free under Apache 2.0, with no licence key, no user limit and a single edition. The data of a 0.x instance is not migrated: start a new instance next to the old one. What follows lists everything that changed while it was written.

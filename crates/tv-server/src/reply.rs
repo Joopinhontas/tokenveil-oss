@@ -126,6 +126,9 @@ impl Exchange {
         if self.conversation.is_none() {
             answer.mapping = used_tokens(&self.session, &answer.masked);
         }
+        if let Some(slot) = stage.slot {
+            slot.ending();
+        }
         self.store(answer.masked.clone(), answer.marks, usage)
             .await?;
         Ok(answer)
