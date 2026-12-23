@@ -1,6 +1,7 @@
 # Security updates only: a limit of 0 turns the version updates off, and leaves
 # on those that fix a known vulnerability. The other versions move by hand,
-# with the bench run before and after when they touch the detection.
+# with the bench run before and after when they touch the detection. The
+# cooldown only counts if they are turned on again: a fix never waits.
 version: 2
 
 updates:
@@ -8,16 +9,22 @@ updates:
     directories: ["/", "/clients/e2e/gateway"]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
 
   - package-ecosystem: npm
     directory: /web
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
